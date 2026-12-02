@@ -94,6 +94,7 @@ h2 { margin: 0; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.15; letter-s
 .product-image { position: relative; display: block; overflow: hidden; background: #f8f6f2; }
 .product-image img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .25s ease; }
 .product-card:hover .product-image img { transform: scale(1.035); }
+.product-image::after { position: absolute; top: 9px; right: 9px; display: grid; width: 32px; height: 32px; place-items: center; content: "♡"; color: #34291f; background: rgba(255,255,255,.94); border: 1px solid rgba(52,41,31,.08); border-radius: 50%; box-shadow: 0 2px 8px rgba(52,41,31,.12); font-family: Arial, sans-serif; font-size: 21px; line-height: 1; }
 .discount { position: absolute; top: 11px; left: 10px; padding: 4px 8px; color: #fff; background: #8b3e30; border-radius: 4px; font-size: 10px; font-weight: 650; }
 .product-info { padding: 13px 13px 14px; }
 .product-name { display: -webkit-box; min-height: 40px; overflow: hidden; color: #332a22; font-size: 13px; font-weight: 600; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
@@ -228,16 +229,15 @@ h2 { margin: 0; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.15; letter-s
   .benefit-copy b { font-size: 10px; line-height: 1.3; }
   .benefit-copy small { margin-top: 4px; font-size: 9px; }
   .benefit-arrow { font-size: 11px; }
-  .product-grid { display: flex; gap: 11px; overflow-x: auto; padding: 0 2px 10px 0; scroll-padding-inline: 2px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .product-grid { min-width: 0; max-width: 100%; }
-  .product-grid::-webkit-scrollbar { display: none; }
-  .product-card { flex: 0 0 46%; max-width: 205px; scroll-snap-align: start; border-radius: 12px; box-shadow: 0 3px 12px rgba(52,41,31,.045); }
-  .product-info { padding: 10px; }
-  .product-name { min-height: 38px; font-size: 11px; }
-  .price { margin: 6px 0 9px; font-size: 13px; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; gap: 10px; min-width: 0; max-width: 100%; overflow: visible; padding: 0; }
+  .product-card { min-width: 0; max-width: none; border-radius: 10px; box-shadow: 0 3px 12px rgba(52,41,31,.045); }
+  .product-image::after { top: 6px; right: 6px; width: 27px; height: 27px; font-size: 18px; }
+  .product-info { padding: 8px 7px 9px; }
+  .product-name { min-height: 32px; font-size: 11px; line-height: 1.32; }
+  .price { margin: 6px 0 8px; font-size: 12px; }
   .price del { font-size: 9px; }
-  .discount { top: 8px; left: 8px; padding: 4px 7px; font-size: 9px; }
-  .add-button { min-height: 36px; font-size: 10px; border-radius: 9px; }
+  .discount { top: 6px; left: 6px; padding: 3px 5px; font-size: 8px; }
+  .add-button { min-height: 34px; padding-inline: 4px; font-size: 9px; border-radius: 8px; }
   .editorial-banner { width: 100%; margin-top: 28px; border-radius: 0; }
   .editorial-banner img { aspect-ratio: 2.05 / 1; object-fit: cover; object-position: left center; }
   .story-section { grid-template-columns: 1fr; gap: 14px; margin-top: 32px; padding: 14px; border-radius: 14px; }
@@ -284,7 +284,10 @@ h2 { margin: 0; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.15; letter-s
   .brand { width: 108px; }
   .header-actions { width: 79px; gap: 5px; }
   .header-actions a { flex-basis: 37px; width: 37px; height: 37px; }
-  .product-card { flex-basis: 49%; }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .product-info { padding-inline: 6px; }
+  .product-name { font-size: 10px; }
+  .add-button { font-size: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
