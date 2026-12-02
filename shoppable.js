@@ -1,39 +1,38 @@
 (() => {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'shoppable-video-dialog';
-  dialog.setAttribute('aria-labelledby', 'shoppable-dialog-title');
-  dialog.innerHTML = `
-    <div class="video-dialog-head"><strong>Shoppable video preview</strong><button class="video-dialog-close" type="button" aria-label="Close video preview">×</button></div>
-    <div class="video-dialog-poster"><img data-dialog-poster alt=""><span class="video-demo-stamp">DEMO PREVIEW · NO VIDEO FILE</span></div>
-    <div class="video-dialog-copy"><p class="video-eyebrow">Product story</p><h2 id="shoppable-dialog-title"></h2><p data-dialog-copy></p><div class="video-dialog-product"><strong data-dialog-price></strong><a data-dialog-product-link href="#">Shop product <span aria-hidden="true">→</span></a></div></div>`;
-  document.body.append(dialog);
+  const carousel = document.querySelector('[data-shoppable-carousel]');
+  if (!carousel) return;
 
-  const poster = dialog.querySelector('[data-dialog-poster]');
-  const title = dialog.querySelector('#shoppable-dialog-title');
-  const copy = dialog.querySelector('[data-dialog-copy]');
-  const price = dialog.querySelector('[data-dialog-price]');
-  const productLink = dialog.querySelector('[data-dialog-product-link]');
-  const closeButton = dialog.querySelector('.video-dialog-close');
-  let previousFocus;
+  const track = carousel.querySelector('[data-shoppable-track]');
+  const slides = [...track.querySelectorAll('[data-shoppable-slide]')];
+  const pagination = document.querySelector('[data-shoppable-pagination]');
+  const previous = carousel.querySelector('[data-shoppable-direction="previous"]');
+  const next = carousel.querySelector('[data-shoppable-direction="next"]');
+  let activeIndex = 0;
 
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-shoppable-video]');
-    if (!trigger) return;
-    previousFocus = trigger;
-    poster.src = trigger.dataset.poster;
-    poster.alt = `Demo video poster for ${trigger.dataset.videoTitle}`;
-    title.textContent = trigger.dataset.videoTitle;
-    copy.textContent = trigger.dataset.videoCopy;
-    price.textContent = trigger.dataset.productPrice;
-    productLink.href = trigger.dataset.productUrl;
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-    closeButton.focus();
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'shoppable-dot';
+    dot.setAttribute('aria-label', `Show video ${index + 1}: ${slide.querySelector('h3').textContent}`);
+    dot.addEventListener('click', () => slide.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }));
+    pagination.append(dot);
+    return dot;
   });
 
-  closeButton.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => previousFocus?.focus());
+  function update() {
+    const step = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || 0);
+    activeIndex = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / (step || 1))));
+    dots.forEach((dot, index) => {
+      dot.classList.toggle('is-active', index === activeIndex);
+      dot.setAttribute('aria-current', index === activeIndex ? 'true' : 'false');
+    });
+    previous.disabled = activeIndex === 0;
+    next.disabled = activeIndex === slides.length - 1;
+  }
+
+  previous.addEventListener('click', () => slides[Math.max(0, activeIndex - 1)].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }));
+  next.addEventListener('click', () => slides[Math.min(slides.length - 1, activeIndex + 1)].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();

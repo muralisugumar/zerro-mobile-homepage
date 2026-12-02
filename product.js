@@ -98,12 +98,6 @@
   const related = Object.entries(products).filter(([key]) => key !== currentKey).slice(0, 4);
   const discount = product.off || 0;
   const productImage = `assets/${product.image}`;
-  const videoDemos = {
-    'lumiere-skin-elixir': { caption: 'A little care, in every drop', time: '0:15', poster: 'https://placehold.co/960x540/34291f/f1e8d6/png?text=ILA+Lumiere%0ASkin+Elixir' },
-    'natural-sambrani-jar-250gms': { caption: 'A familiar ritual, made simple', time: '0:12', poster: 'https://placehold.co/960x540/34291f/f1e8d6/png?text=Vaigai%0ANatural+Sambrani' },
-    'mileora-tummy-tea-powder-or-herbal-tea-for-digestion': { caption: 'A small pause in your day', time: '0:18', poster: 'https://placehold.co/960x540/34291f/f1e8d6/png?text=Mileora%0ATummy+Tea' }
-  };
-  const videoDemo = videoDemos[currentKey];
 
   document.title = `${product.name} | Zerro Online`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${product.name} at Zerro. Explore product information, seller details and delivery options.`);
@@ -161,7 +155,6 @@
       </div>
     </section>
 
-    ${videoDemo ? `<section class="detail-section shoppable-product-section" aria-labelledby="product-video-title"><div class="shoppable-product-panel"><button class="shoppable-poster shoppable-product-poster" type="button" data-shoppable-video data-video-title="${product.name}" data-video-copy="${videoDemo.caption}. Demo poster only; no video file is loaded." data-product-url="product.html?product=${encodeURIComponent(currentKey)}" data-product-price="${formatPrice(product.price)}" data-poster="${videoDemo.poster}" aria-label="Preview the ${product.name} shoppable video"><img src="${videoDemo.poster}" alt="Demo video poster for ${product.name}" loading="lazy"><span class="poster-play" aria-hidden="true">▶</span><span class="poster-duration">DEMO · ${videoDemo.time}</span></button><div class="shoppable-product-copy"><p class="section-kicker">SHOPTALK · PRODUCT STORY</p><h2 id="product-video-title">See ${product.name} in a quick product story</h2><p>${videoDemo.caption}. This is a visual model preview; the real brand video can be added later.</p><button class="button button-light" type="button" data-add-cart>Add this product to preview cart · ${formatPrice(product.price)}</button></div></div></section>` : ''}
 
     <div class="product-sections">
       <section class="detail-section" aria-labelledby="maker-video-title">
