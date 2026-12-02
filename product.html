@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#33281e">
+  <meta name="description" content="Explore product details, seller information and delivery options at Zerro.">
+  <title>Product details | Zerro Online</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="product.css">
+  <script src="product.js" defer></script>
+</head>
+<body class="product-detail-page">
+  <header class="site-header">
+    <div class="trustbar" role="region" aria-label="Shopping benefits">
+      <div class="trustbar-track">
+        <div class="trustbar-group"><span>🔐 Secure Payments Powered by Razorpay</span><span>🚚 Assured Safe Delivery via Delhivery</span><span>🔄 Easy &amp; Hassle-Free Returns</span></div>
+        <div class="trustbar-group" aria-hidden="true"><span>🔐 Secure Payments Powered by Razorpay</span><span>🚚 Assured Safe Delivery via Delhivery</span><span>🔄 Easy &amp; Hassle-Free Returns</span></div>
+      </div>
+    </div>
+    <div class="utility-row">
+      <div class="utility-links"><a href="index.html">Zerro home</a><a href="index.html#categories">Shop categories</a><a href="https://www.zerro.online/blog/">Blog</a></div>
+      <div class="locale-links" aria-label="Shopping preferences"><span>⌖ India</span><span>English</span><span>🇮🇳 INR</span></div>
+    </div>
+    <div class="main-header page-width">
+      <button class="icon-button menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="product-mobile-menu"><span class="hamburger"></span></button>
+      <a class="brand" href="index.html" aria-label="Zerro home"><img src="assets/zerro-logo.png" alt="Zerro"></a>
+      <form class="search-form" role="search" action="index.html#most-loved">
+        <label class="visually-hidden" for="product-search">Search products</label>
+        <input id="product-search" type="search" placeholder="Search by products" autocomplete="off">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+      <div class="header-actions">
+        <a class="account-action" href="https://www.zerro.online/en/login"><span class="action-icon">♙</span><span><b>My Account</b><small>Login / Register</small></span></a>
+        <button class="cart-action product-cart-trigger" type="button" data-cart-open aria-expanded="false" aria-controls="preview-cart"><span class="action-icon">🛒</span><span><b>Cart</b><small data-cart-count>₹0.00</small></span></button>
+      </div>
+    </div>
+    <nav class="category-nav" aria-label="Shop by category"><div class="category-nav-inner page-width">
+      <a href="index.html#categories">Jewellery</a><a href="index.html#categories">Robot</a><a href="index.html#categories">Food &amp; Beverages</a><a href="index.html#categories">Health &amp; Wellness</a><a href="index.html#categories">Personal Care</a><a href="index.html#categories">Furniture</a><a href="index.html#categories">Kitchen Essentials</a><a href="index.html#categories">Mobile Accessories</a><a href="index.html#categories">Home Decor</a><a href="index.html#categories">Puja Essentials</a>
+    </div></nav>
+    <nav class="mobile-menu" id="product-mobile-menu" aria-label="Mobile menu" hidden>
+      <a href="index.html">Zerro home</a><a href="index.html#categories">Shop categories</a><a href="https://www.zerro.online/seller/register">Vendor Registration</a><a href="https://www.zerro.online/contact">Contact</a>
+    </nav>
+  </header>
+
+  <aside class="cart-popover" id="preview-cart" role="dialog" aria-label="Preview cart" hidden>
+    <div class="cart-popover-heading"><strong>Your preview cart</strong><button type="button" aria-label="Close cart" data-cart-close>×</button></div>
+    <p class="cart-empty" data-cart-empty>Your cart is empty. Add a product to try the preview.</p>
+    <div class="cart-preview-items" data-cart-items></div>
+    <p class="cart-preview-note">This preview cart is stored in this browser. Checkout and payment are not connected.</p>
+  </aside>
+
+  <main class="product-page page-width">
+    <div class="preview-note"><span class="preview-dot"></span>Product page preview · Sample listing details</div>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#categories" data-breadcrumb-category>Shop</a><span>/</span><span aria-current="page" data-product-title>Product</span></nav>
+    <div id="product-content" aria-live="polite"><p class="loading-note">Loading product preview…</p></div>
+  </main>
+
+  <footer class="product-footer"><a href="index.html" class="footer-mark">ZERRO</a><p>Curated products from Indian brands and makers.</p><div><a href="index.html#categories">Shop categories</a><a href="https://www.zerro.online/page/assured-delivery-and-hassle-free-returns">Delivery &amp; returns</a><a href="https://www.zerro.online/contact">Contact</a></div></footer>
+  <div class="product-sticky-buy" id="sticky-buy" hidden>
+    <div class="sticky-price"><strong data-sticky-price>₹0</strong><span>Listed price</span></div>
+    <button class="button button-light" type="button" data-add-cart>Add to cart</button>
+    <button class="button button-dark" type="button" data-buy-now>Buy now</button>
+  </div>
+  <div class="product-toast" id="product-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,320 @@
+(() => {
+  const products = {
+    'lumiere-skin-elixir': {
+      name: 'Lumiere Skin Elixir', category: 'Personal Care', image: 'product-skin-elixir.png', price: 999, mrp: 1050, off: 4, pack: '15 ml', maker: 'ILA Lumiere',
+      description: 'A golden-bottle skin elixir from ILA Lumiere. The packaging describes it as “Kind on Skin, Calm on Soul.” Full ingredients and usage directions should be confirmed with the seller.'
+    },
+    'natural-sambrani-jar-250gms': {
+      name: 'Natural Sambrani Jar 250gms', category: 'Puja Essentials', image: 'product-sambrani.png', price: 250, maker: 'Vaigai', pack: '250 g',
+      description: 'A jar of natural sambrani from Vaigai, presented for traditional home rituals. Please check the product label for directions and safety information.'
+    },
+    'mileora-tummy-tea-powder-or-herbal-tea-for-digestion': {
+      name: 'Mileora Tummy Tea Powder', category: 'Health & Wellness', image: 'product-tummy-tea.png', price: 399, mrp: 629, off: 36, pack: '60 g', maker: 'Mileora',
+      description: 'A tea powder from Mileora. The pack describes it as gentle, gut friendly and refreshing. Please read the packaging for ingredients and preparation details.'
+    },
+    'mileora-instant-choco-health-mix-for-kids': {
+      name: 'Mileora Instant Choco Health Mix for Kids', category: 'Food & Beverages', image: 'product-choco-mix.png', price: 449, mrp: 769, off: 41, maker: 'Mileora',
+      description: 'An instant chocolate health mix by Mileora. Check the pack for ingredients, serving suggestions and allergen information before use.'
+    },
+    'mileora-instant-health-mix-for-adults': {
+      name: 'Mileora Instant Health Mix for Adults', category: 'Food & Beverages', image: 'product-health-mix.png', price: 439, mrp: 749, off: 41, maker: 'Mileora',
+      description: 'An instant health mix by Mileora. Product ingredients, serving size and preparation details should be confirmed from the product pack.'
+    },
+    'shanthini-panchakavya-vilakku-or-traditional-panchagavya': {
+      name: 'Shanthini Panchakavya Vilakku', category: 'Puja Essentials', image: 'product-shanthini-vilakku.png', price: 270, maker: 'Shanthini',
+      description: 'A traditional vilakku from Shanthini. Refer to the product label and seller details for material, dimensions and care instructions.'
+    },
+    'avvas-almond-juiceberry-biscuits-250g-or-almond-ghee-cookie': {
+      name: 'Avvas Almond Juiceberry Biscuits', category: 'Food & Beverages', image: 'product-almond-biscuits.png', price: 275, maker: 'Avvas', pack: '250 g',
+      description: 'Almond and ghee biscuits by Avvas. Check the packaging for the full ingredient list, allergens and storage guidance.'
+    },
+    'moonpetal-dream-butter-45g': {
+      name: 'MoonPetal Dream Butter', category: 'Personal Care', image: 'product-moonpetal.png', price: 499, maker: 'MoonPetal', pack: '45 g',
+      description: 'A 45 g body butter from MoonPetal. Please refer to the product label for ingredients, skin suitability and directions for use.'
+    },
+    'manjistha-radiance-soap-125-gm': {
+      name: 'Manjistha Radiance Soap', category: 'Personal Care', image: 'product-manjistha-soap.png', price: 299, mrp: 378, off: 20, maker: 'Manjistha', pack: '125 g',
+      description: 'A bathing soap from Manjistha. Review the label for the complete ingredient list and usage guidance.'
+    },
+    'village-rice': {
+      name: 'Village Rice', category: 'Food & Beverages', image: 'product-village-rice.png', price: 1250, mrp: 1500, maker: 'Indian maker',
+      description: 'Rice selected for the Zerro marketplace. Variety, grain details and cooking instructions should be confirmed with the seller.'
+    },
+    'love-lavender-glow-handcrafted-lavender-soap': {
+      name: 'Love Lavender Glow Soap Pack of 2', category: 'Personal Care', image: 'product-lavender-glow.png', price: 299, maker: 'Indian maker', pack: 'Pack of 2',
+      description: 'A lavender soap set presented as a pack of two. Check the packaging for ingredients, weight and care guidance.'
+    },
+    'poongar-rice-and-cocoa-chocos-for-kids-or-mileora-traditional-rice-chocos': {
+      name: 'Poongar Rice & Cocoa Chocos for Kids', category: 'Food & Beverages', image: 'product-poongar-chocos.png', price: 249, mrp: 299, off: 16, maker: 'Mileora',
+      description: 'Rice and cocoa chocos by Mileora. Check the label for ingredients, allergens, serving suggestions and age guidance.'
+    },
+    'avvas-cashew-juiceberry-biscuits-250g': {
+      name: 'Avvas Cashew Juiceberry Biscuits 250g', category: 'Food & Beverages', image: 'product-cashew-biscuits.png', price: 275, maker: 'Avvas', pack: '250 g',
+      description: 'Cashew biscuits by Avvas. Refer to the packaging for ingredients, allergens and storage instructions.'
+    },
+    'jennifer-ai-roaming-photo-booth-robot-5-5-feet': {
+      name: 'JENNIFER – AI Roaming Photo Booth Robot', category: 'Robot', image: 'product-photo-booth-robot.png', price: 370000, maker: 'Jennifer', pack: '5.5 ft',
+      description: 'An AI roaming photo booth robot listed at 5.5 feet. Configuration, warranty, delivery and installation details need confirmation from the seller.'
+    },
+    'tender-bloom-softly-whipped-body-butter-45g': {
+      name: 'Tender Bloom Softly Whipped Body Butter 45G', category: 'Personal Care', image: 'product-tender-bloom.png', price: 499, maker: 'Tender Bloom', pack: '45 g',
+      description: 'A softly whipped body butter from Tender Bloom. Please review the product label for ingredients, skin suitability and directions.'
+    }
+  };
+
+  const formatPrice = (amount) => `₹${Number(amount).toLocaleString('en-IN')}`;
+  const productKey = new URLSearchParams(window.location.search).get('product');
+  const currentKey = products[productKey] ? productKey : 'lumiere-skin-elixir';
+  const product = products[currentKey];
+  const content = document.querySelector('#product-content');
+  const cartCount = document.querySelector('[data-cart-count]');
+  const cartPanel = document.querySelector('#preview-cart');
+  const cartItems = document.querySelector('[data-cart-items]');
+  const cartEmpty = document.querySelector('[data-cart-empty]');
+  const cartToggle = document.querySelector('[data-cart-open]');
+  const stickyBar = document.querySelector('#sticky-buy');
+  const toast = document.querySelector('#product-toast');
+  const readCart = () => {
+    try {
+      const value = JSON.parse(localStorage.getItem('zerro-demo-cart') || '{}');
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch { return {}; }
+  };
+  let quantity = 1;
+  let toastTimer;
+
+  const icon = (name) => {
+    const paths = {
+      shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+      truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
+      return: '<path d="M4 11a8 8 0 1 1 2 6"/><path d="M4 5v6h6"/>',
+      play: '<path d="M8 5v14l11-7z"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>',
+      heart: '<path d="M20.8 8.8c0 5.4-8.8 10.6-8.8 10.6S3.2 14.2 3.2 8.8A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6z"/>'
+    };
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
+  };
+
+  const related = Object.entries(products).filter(([key]) => key !== currentKey).slice(0, 4);
+  const discount = product.off || 0;
+  const productImage = `assets/${product.image}`;
+
+  document.title = `${product.name} | Zerro Online`;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', `${product.name} at Zerro. Explore product information, seller details and delivery options.`);
+  document.querySelector('[data-breadcrumb-category]').textContent = product.category;
+  document.querySelector('[data-product-title]').textContent = product.name;
+  document.querySelector('[data-sticky-price]').textContent = formatPrice(product.price);
+
+  content.innerHTML = `
+    <section class="product-layout" aria-labelledby="product-name">
+      <div class="product-gallery">
+        <div class="product-hero-image">
+          <img src="${productImage}" alt="${product.name}" fetchpriority="high">
+          <div class="gallery-actions"><button class="gallery-action" type="button" aria-label="Save ${product.name} to wishlist" aria-pressed="false" data-wishlist>${icon('heart')}</button><button class="gallery-action" type="button" aria-label="Share this product" data-share>${icon('share')}</button></div>
+          <span class="product-image-count">Product image</span>
+        </div>
+        <div class="gallery-thumbnails" aria-label="Product photos">
+          <button class="gallery-thumb" type="button" aria-label="View product image" aria-pressed="true"><img src="${productImage}" alt=""></button>
+        </div>
+        <p class="gallery-caption">Product image from the Zerro homepage preview.</p>
+      </div>
+
+      <div class="product-summary">
+        <div class="product-heading">
+          <div class="product-status-row"><span class="curated-pill">ZERRO CURATED</span><span class="sample-pill">Sample listing</span><span class="product-availability">Seller details pending approval</span></div>
+          <h1 id="product-name">${product.name}</h1>
+          <p class="product-maker">${product.maker} · ${product.category}</p>
+          <div class="product-rating"><span class="product-rating-stars" aria-hidden="true">☆☆☆☆☆</span><span>Reviews will appear here</span><a href="#reviews">See review section</a></div>
+        </div>
+
+        <section class="summary-panel" aria-labelledby="quick-summary-heading">
+          <h2 id="quick-summary-heading">Know this product at a glance</h2>
+          <ul class="summary-list">
+            <li><b>What it is</b><span>${product.description}</span></li>
+            <li><b>Listed by</b><span>Seller information will be added after confirmation.</span></li>
+            <li><b>Delivery</b><span>Options and delivery estimates depend on your location.</span></li>
+          </ul>
+        </section>
+
+        <div class="price-area">
+          <div class="price-block"><strong class="current-price">${formatPrice(product.price)}</strong>${product.mrp ? `<span class="original-price">${formatPrice(product.mrp)}</span>${discount ? `<span class="discount-text">${discount}% off</span>` : ''}` : ''}</div>
+          <p class="tax-note">Price shown on the Zerro homepage preview. Confirm the final price and taxes with the live store.</p>
+          <div class="product-promo-row"><span class="product-promo">${icon('shield')}Secure checkout in the live store</span><span class="product-promo">${icon('truck')}Delivery options at checkout</span></div>
+        </div>
+
+        <div class="qty-row"><span class="qty-label">Quantity</span><div class="qty-control" aria-label="Choose quantity"><button type="button" aria-label="Decrease quantity" data-quantity-minus>−</button><output data-quantity>1</output><button type="button" aria-label="Increase quantity" data-quantity-plus>+</button></div></div>
+
+        <form class="delivery-check" data-delivery-form>
+          <label for="delivery-pin">Check delivery availability</label>
+          <div class="delivery-fields"><input id="delivery-pin" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Enter 6-digit pincode"><button type="submit">Check</button></div>
+          <p class="delivery-message" data-delivery-message>Preview only. The live delivery estimate connects to store checkout.</p>
+        </form>
+
+        <div class="purchase-actions"><button class="button button-light" type="button" data-add-cart>Add to cart</button><button class="button button-dark" type="button" data-buy-now>Buy now</button></div>
+        <div class="trust-points"><div class="trust-point">${icon('shield')}Secure payment</div><div class="trust-point">${icon('truck')}Tracked delivery</div><div class="trust-point">${icon('return')}Easy returns</div></div>
+      </div>
+    </section>
+
+    <div class="product-sections">
+      <section class="detail-section" aria-labelledby="maker-video-title">
+        <p class="section-kicker">Product story</p><h2 id="maker-video-title">See the product and its maker</h2>
+        <div class="maker-video-grid">
+          <div class="maker-story-card"><span class="maker-story-icon">${icon('play')}</span><strong>Product story video</strong><p>Brand and maker photos or video can be added here when supplied.</p></div>
+          <div class="maker-copy"><h3>Meet the maker</h3><div class="maker-placeholder"><span class="maker-placeholder-avatar">Z</span><span><b>${product.maker}</b><small>Seller story and location to be confirmed</small></span></div><p>${product.description}</p><p>Seller profile, product origin and verification information can be connected to the confirmed brand account.</p></div>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="details-title">
+        <p class="section-kicker">The essentials</p><h2 id="details-title">Product details</h2>
+        <div class="details-grid">
+          <div class="detail-row"><span>Product</span><span>${product.name}</span></div>
+          <div class="detail-row"><span>Category</span><span>${product.category}</span></div>
+          <div class="detail-row"><span>Listed price</span><span>${formatPrice(product.price)}${product.mrp ? ` · MRP ${formatPrice(product.mrp)}` : ''}</span></div>
+          <div class="detail-row"><span>Pack / format</span><span>${product.pack || 'Confirm with seller'}</span></div>
+          <div class="detail-row"><span>Seller</span><span>${product.maker} · profile pending</span></div>
+          <div class="detail-row"><span>Ingredients / specs</span><span>Refer to the confirmed product label or seller listing.</span></div>
+        </div>
+      </section>
+
+      <section class="detail-section" id="reviews" aria-labelledby="reviews-title">
+        <p class="section-kicker">From the community</p><h2 id="reviews-title">Customer reviews</h2>
+        <div class="reviews-empty"><span class="reviews-empty-icon" aria-hidden="true">☆</span><div><h3>Verified reviews will appear here</h3><p>This preview uses no made-up ratings or customer quotes. Connect the store review data to show verified buyer feedback, photos and rating filters.</p></div></div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="faq-title">
+        <p class="section-kicker">Need to know</p><h2 id="faq-title">Questions about this product</h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Are these product details final?</span><span aria-hidden="true">+</span></button><div class="faq-answer" hidden>Product name, image and listed price are carried over from the homepage preview. The seller should confirm the description, specifications, stock and terms.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>How can I check delivery to my address?</span><span aria-hidden="true">+</span></button><div class="faq-answer" hidden>Enter your pincode above to preview the intended flow. Live delivery availability and estimates will come from the store checkout.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Where can I find ingredients or technical specifications?</span><span aria-hidden="true">+</span></button><div class="faq-answer" hidden>Use the product label and seller-approved listing as the source of truth. These details can be shown here once the seller supplies them.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button" aria-expanded="false"><span>Can I place an order from this preview?</span><span aria-hidden="true">+</span></button><div class="faq-answer" hidden>The page demonstrates the product experience. Cart and checkout are not connected to the StoreHippo catalogue or payment system.</div></div>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="related-title">
+        <div class="related-heading"><div><p class="section-kicker">More thoughtful finds</p><h2 id="related-title">You may also like</h2><p>Explore more sample product pages from the homepage preview.</p></div><a class="text-link" href="index.html#most-loved">Back to products <span>→</span></a></div>
+        <div class="related-products">${related.map(([key, item]) => `<article class="related-card"><a href="product.html?product=${encodeURIComponent(key)}"><img src="assets/${item.image}" alt="${item.name}" loading="lazy"></a><div class="related-card-body"><a class="related-card-name" href="product.html?product=${encodeURIComponent(key)}">${item.name}</a><span class="related-card-price">${formatPrice(item.price)}</span><a class="button button-outline" href="product.html?product=${encodeURIComponent(key)}">View product</a></div></article>`).join('')}</div>
+      </section>
+    </div>`;
+
+  const announce = (message) => {
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3000);
+  };
+
+  const updateCart = () => {
+    const cart = readCart();
+    const count = Object.values(cart).reduce((total, value) => total + Math.max(0, Number(value) || 0), 0);
+    if (cartCount) cartCount.textContent = count ? `${count} item${count === 1 ? '' : 's'}` : '₹0.00';
+    if (cartEmpty) cartEmpty.hidden = count > 0;
+    if (cartItems) cartItems.innerHTML = Object.entries(cart).filter(([key, amount]) => Number(amount) > 0 && products[key]).map(([key, amount]) => {
+      const item = products[key];
+      return `<div class="cart-preview-item"><img src="assets/${item.image}" alt=""><span><b>${item.name}</b><small>Qty ${Number(amount)} · Preview item</small></span><strong>${formatPrice(item.price * Number(amount))}</strong></div>`;
+    }).join('');
+  };
+  updateCart();
+
+  const addToCart = () => {
+    const cart = readCart();
+    cart[currentKey] = (Number(cart[currentKey]) || 0) + quantity;
+    localStorage.setItem('zerro-demo-cart', JSON.stringify(cart));
+    updateCart();
+    announce(`${quantity} × ${product.name} added to the preview cart. Checkout is not connected.`);
+  };
+  document.querySelectorAll('[data-add-cart]').forEach((button) => button.addEventListener('click', addToCart));
+  document.querySelectorAll('[data-buy-now]').forEach((button) => button.addEventListener('click', () => announce('Checkout will connect to the live store when approved.')));
+
+  cartToggle?.addEventListener('click', () => {
+    cartPanel.hidden = !cartPanel.hidden;
+    cartToggle.setAttribute('aria-expanded', String(!cartPanel.hidden));
+  });
+  document.querySelector('[data-cart-close]')?.addEventListener('click', () => {
+    cartPanel.hidden = true;
+    cartToggle?.setAttribute('aria-expanded', 'false');
+    cartToggle?.focus();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !cartPanel.hidden) {
+      cartPanel.hidden = true;
+      cartToggle?.setAttribute('aria-expanded', 'false');
+      cartToggle?.focus();
+    }
+  });
+
+  document.querySelector('[data-quantity-minus]').addEventListener('click', () => {
+    quantity = Math.max(1, quantity - 1);
+    document.querySelector('[data-quantity]').textContent = String(quantity);
+  });
+  document.querySelector('[data-quantity-plus]').addEventListener('click', () => {
+    quantity = Math.min(99, quantity + 1);
+    document.querySelector('[data-quantity]').textContent = String(quantity);
+  });
+
+  const wishlist = document.querySelector('[data-wishlist]');
+  const savedWishlist = new Set(JSON.parse(localStorage.getItem('zerro-demo-wishlist') || '[]'));
+  wishlist.setAttribute('aria-pressed', String(savedWishlist.has(currentKey)));
+  wishlist.addEventListener('click', () => {
+    const isSaved = wishlist.getAttribute('aria-pressed') === 'true';
+    if (isSaved) savedWishlist.delete(currentKey); else savedWishlist.add(currentKey);
+    localStorage.setItem('zerro-demo-wishlist', JSON.stringify([...savedWishlist]));
+    wishlist.setAttribute('aria-pressed', String(!isSaved));
+    announce(isSaved ? 'Removed from your preview wishlist.' : 'Saved to your preview wishlist.');
+  });
+
+  document.querySelector('[data-delivery-form]').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = document.querySelector('#delivery-pin');
+    const message = document.querySelector('[data-delivery-message]');
+    if (!/^\d{6}$/.test(input.value.trim())) {
+      message.textContent = 'Enter a valid 6-digit pincode to continue.';
+      message.classList.add('is-error');
+      input.focus();
+      return;
+    }
+    message.textContent = 'Pincode accepted for preview. Live serviceability will be checked at checkout.';
+    message.classList.remove('is-error');
+  });
+  document.querySelector('#delivery-pin').addEventListener('input', (event) => {
+    event.target.value = event.target.value.replace(/\D/g, '').slice(0, 6);
+  });
+
+  document.querySelectorAll('.faq-question').forEach((button) => button.addEventListener('click', () => {
+    const answer = button.nextElementSibling;
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.querySelector('span:last-child').textContent = expanded ? '+' : '−';
+    answer.hidden = expanded;
+  }));
+
+  const shareButton = document.querySelector('[data-share]');
+  shareButton?.addEventListener('click', async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: product.name, url: window.location.href });
+      else if (navigator.clipboard) { await navigator.clipboard.writeText(window.location.href); announce('Product link copied.'); }
+      else announce('Copy this page URL to share the product.');
+    } catch (error) {
+      if (error.name !== 'AbortError') announce('Copy this page URL to share the product.');
+    }
+  });
+
+  const menuButton = document.querySelector('.menu-toggle');
+  const mobileMenu = document.querySelector('#product-mobile-menu');
+  menuButton?.addEventListener('click', () => {
+    const opened = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!opened));
+    menuButton.setAttribute('aria-label', opened ? 'Open menu' : 'Close menu');
+    mobileMenu.hidden = opened;
+  });
+  mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    mobileMenu.hidden = true;
+    menuButton?.setAttribute('aria-expanded', 'false');
+    menuButton?.setAttribute('aria-label', 'Open menu');
+  }));
+
+  const mobile = window.matchMedia('(max-width: 620px)');
+  const syncStickyBar = () => { stickyBar.hidden = !mobile.matches; };
+  syncStickyBar();
+  mobile.addEventListener('change', syncStickyBar);
+})();
