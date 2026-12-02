@@ -21,10 +21,10 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .page-width { width: min(1320px, calc(100% - 48px)); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-.trustbar { color: #fff; background: #33281e; overflow: hidden; }
-.trustbar-track { min-height: 30px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
-.trustbar-track span { padding: 2px 26px; font-size: 11px; letter-spacing: .025em; line-height: 1.2; }
-.trustbar-track span + span { border-left: 1px solid rgba(255,255,255,.4); }
+.trustbar { position: relative; color: var(--ink); background: #f6f2ea; border-bottom: 1px solid #e9e2d7; overflow: hidden; }
+.trustbar-track { width: min(100%, 1240px); min-height: 36px; display: flex; align-items: center; justify-content: center; margin-inline: auto; white-space: nowrap; }
+.trustbar-track span { display: flex; min-height: 36px; align-items: center; padding: 0 24px; font-size: 11px; font-weight: 600; letter-spacing: .012em; line-height: 1.2; }
+.trustbar-track span + span { border-left: 1px solid rgba(52,41,31,.16); }
 .utility-row { min-height: 44px; display: flex; justify-content: space-between; align-items: center; padding-inline: max(24px, calc((100% - 1240px)/2)); color: #f6f1e8; background: #33281e; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; }
 .utility-links, .locale-links { display: flex; align-items: center; gap: 0; }
 .utility-links a, .locale-links span { padding: 0 15px; }
@@ -175,11 +175,11 @@ h2 { margin: 0; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.15; letter-s
   main { display: flex; width: 100%; max-width: 100%; overflow-x: clip; flex-direction: column; }
   main > * { min-width: 0; }
   .category-section { order: -1; }
-  .trustbar { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .trustbar { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; scroll-snap-type: x proximity; }
   .trustbar::-webkit-scrollbar { display: none; }
-  .trustbar-track { width: max-content; min-height: 30px; justify-content: flex-start; }
-  .trustbar-track span { padding-inline: 13px; font-size: 10px; }
-  .trustbar-track span:first-child { padding-left: 14px; }
+  .trustbar-track { width: max-content; min-width: 100%; min-height: 35px; justify-content: flex-start; margin: 0; }
+  .trustbar-track span { min-height: 35px; padding-inline: 14px; font-size: 10px; scroll-snap-align: start; }
+  .trustbar-track span:first-child { padding-left: 16px; }
   .utility-row { display: none; }
   .site-header { position: sticky; top: 0; z-index: 10; width: 100%; background: #fff; box-shadow: 0 3px 12px rgba(52,41,31,.06); }
   .main-header { min-width: 0; grid-template-columns: 34px minmax(0,1fr) 82px; grid-template-rows: 40px 40px; gap: 6px 8px; min-height: 0; padding-block: 7px 9px; }
