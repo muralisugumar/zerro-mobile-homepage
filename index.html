@@ -77,10 +77,14 @@
       <a class="hero-link" href="https://www.zerro.online/en/allcategories" aria-label="Explore Zerro categories">
         <img class="hero-image" src="assets/hero-everything.jpeg" alt="Everything you actually need: skincare, wellness, home and super foods. No junk, only quality picks." fetchpriority="high">
       </a>
-      <div class="hero-controls" aria-label="Choose featured banner">
-        <button class="hero-dot is-active" type="button" data-hero="0" aria-label="Show curated categories banner"></button>
-        <button class="hero-dot" type="button" data-hero="1" aria-label="Show Zerro curated banner"></button>
-        <button class="hero-dot" type="button" data-hero="2" aria-label="Show why smart buyers choose Zerro banner"></button>
+      <div class="hero-controls" role="group" aria-label="Choose featured banner">
+        <button class="hero-arrow" type="button" data-hero-direction="previous" aria-label="Previous banner">←</button>
+        <div class="hero-pagination">
+          <button class="hero-dot is-active" type="button" data-hero="0" aria-label="Show curated categories banner" aria-pressed="true"></button>
+          <button class="hero-dot" type="button" data-hero="1" aria-label="Show Zerro curated banner" aria-pressed="false"></button>
+          <button class="hero-dot" type="button" data-hero="2" aria-label="Show why smart buyers choose Zerro banner" aria-pressed="false"></button>
+        </div>
+        <button class="hero-arrow" type="button" data-hero-direction="next" aria-label="Next banner">→</button>
       </div>
     </section>
 
