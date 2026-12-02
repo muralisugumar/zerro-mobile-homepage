@@ -8,7 +8,9 @@
   <title>Zerro Online | Curated Marketplace for Trusted Indian Brands</title>
   <link rel="preload" as="image" href="assets/hero-everything.jpeg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shoppable.css">
   <script src="app.js" defer></script>
+  <script src="shoppable.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -173,6 +175,36 @@
     <section class="editorial-banner page-width">
       <img src="assets/hero-curated.jpeg" alt="Zerro curated: only the top 10% of products make it here" loading="lazy">
       <a href="https://www.zerro.online/en/allcategories" aria-label="Explore Zerro curated products"></a>
+    </section>
+
+    <section class="shoppable-section page-width" id="shoppable-videos" aria-labelledby="shoppable-title">
+      <div class="shoppable-heading">
+        <div><p class="eyebrow">Small stories, thoughtful finds</p><h2 id="shoppable-title">Shop the video</h2><p>Watch a quick product preview, then explore the details.</p></div>
+        <span class="demo-tag">Video demos</span>
+      </div>
+      <div class="shoppable-grid">
+        <article class="shoppable-card">
+          <button class="shoppable-poster" type="button" data-shoppable-video data-video-title="Lumiere Skin Elixir" data-video-copy="A short product story preview for Lumiere Skin Elixir." data-product-url="product.html?product=lumiere-skin-elixir" data-product-price="₹999" data-poster="https://placehold.co/720x900/34291f/f1e8d6/png?text=ILA+Lumiere%0ASkin+Elixir" aria-label="Preview the Lumiere Skin Elixir shoppable video">
+            <img src="https://placehold.co/720x900/34291f/f1e8d6/png?text=ILA+Lumiere%0ASkin+Elixir" alt="Demo video poster for Lumiere Skin Elixir" loading="lazy">
+            <span class="poster-play" aria-hidden="true">▶</span><span class="poster-duration">DEMO · 0:15</span><span class="poster-caption">A little care, in every drop</span>
+          </button>
+          <div class="shoppable-card-info"><div><p class="video-eyebrow">Personal care</p><a class="shoppable-product-name" href="product.html?product=lumiere-skin-elixir">Lumiere Skin Elixir</a></div><div class="shoppable-card-bottom"><strong>₹999</strong><a href="product.html?product=lumiere-skin-elixir">Shop product <span aria-hidden="true">→</span></a></div></div>
+        </article>
+        <article class="shoppable-card">
+          <button class="shoppable-poster" type="button" data-shoppable-video data-video-title="Natural Sambrani Jar 250gms" data-video-copy="A short product story preview for Natural Sambrani." data-product-url="product.html?product=natural-sambrani-jar-250gms" data-product-price="₹250" data-poster="https://placehold.co/720x900/34291f/f1e8d6/png?text=Vaigai%0ANatural+Sambrani" aria-label="Preview the Natural Sambrani shoppable video">
+            <img src="https://placehold.co/720x900/34291f/f1e8d6/png?text=Vaigai%0ANatural+Sambrani" alt="Demo video poster for Natural Sambrani" loading="lazy">
+            <span class="poster-play" aria-hidden="true">▶</span><span class="poster-duration">DEMO · 0:12</span><span class="poster-caption">A familiar ritual, made simple</span>
+          </button>
+          <div class="shoppable-card-info"><div><p class="video-eyebrow">Puja essentials</p><a class="shoppable-product-name" href="product.html?product=natural-sambrani-jar-250gms">Natural Sambrani Jar 250gms</a></div><div class="shoppable-card-bottom"><strong>₹250</strong><a href="product.html?product=natural-sambrani-jar-250gms">Shop product <span aria-hidden="true">→</span></a></div></div>
+        </article>
+        <article class="shoppable-card">
+          <button class="shoppable-poster" type="button" data-shoppable-video data-video-title="Mileora Tummy Tea Powder" data-video-copy="A short product story preview for Mileora Tummy Tea Powder." data-product-url="product.html?product=mileora-tummy-tea-powder-or-herbal-tea-for-digestion" data-product-price="₹399" data-poster="https://placehold.co/720x900/34291f/f1e8d6/png?text=Mileora%0ATummy+Tea" aria-label="Preview the Mileora Tummy Tea shoppable video">
+            <img src="https://placehold.co/720x900/34291f/f1e8d6/png?text=Mileora%0ATummy+Tea" alt="Demo video poster for Mileora Tummy Tea Powder" loading="lazy">
+            <span class="poster-play" aria-hidden="true">▶</span><span class="poster-duration">DEMO · 0:18</span><span class="poster-caption">A small pause in your day</span>
+          </button>
+          <div class="shoppable-card-info"><div><p class="video-eyebrow">Health &amp; wellness</p><a class="shoppable-product-name" href="product.html?product=mileora-tummy-tea-powder-or-herbal-tea-for-digestion">Mileora Tummy Tea Powder</a></div><div class="shoppable-card-bottom"><strong>₹399</strong><a href="product.html?product=mileora-tummy-tea-powder-or-herbal-tea-for-digestion">Shop product <span aria-hidden="true">→</span></a></div></div>
+        </article>
+      </div>
     </section>
 
     <section class="section product-section page-width" id="new-arrivals">
