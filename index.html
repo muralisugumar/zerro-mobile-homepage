@@ -77,14 +77,15 @@
       <a class="hero-link" href="https://www.zerro.online/en/allcategories" aria-label="Explore Zerro categories">
         <img class="hero-image" src="assets/hero-everything.jpeg" alt="Everything you actually need: skincare, wellness, home and super foods. No junk, only quality picks." fetchpriority="high">
       </a>
+      <button class="hero-arrow hero-arrow--previous" type="button" data-hero-direction="previous" aria-label="Previous banner">←</button>
+      <button class="hero-arrow hero-arrow--next" type="button" data-hero-direction="next" aria-label="Next banner">→</button>
       <div class="hero-controls" role="group" aria-label="Choose featured banner">
-        <button class="hero-arrow" type="button" data-hero-direction="previous" aria-label="Previous banner">←</button>
         <div class="hero-pagination">
           <button class="hero-dot is-active" type="button" data-hero="0" aria-label="Show curated categories banner" aria-pressed="true"></button>
           <button class="hero-dot" type="button" data-hero="1" aria-label="Show Zerro curated banner" aria-pressed="false"></button>
           <button class="hero-dot" type="button" data-hero="2" aria-label="Show why smart buyers choose Zerro banner" aria-pressed="false"></button>
         </div>
-        <button class="hero-arrow" type="button" data-hero-direction="next" aria-label="Next banner">→</button>
+        <button class="hero-autoplay" type="button" aria-label="Pause banner autoplay" aria-pressed="false">Ⅱ</button>
       </div>
     </section>
 
@@ -133,7 +134,7 @@
         <div><p class="eyebrow">Handpicked for you</p><h2>Most loved <span class="heart">♥</span></h2></div>
         <a class="text-link" href="https://www.zerro.online/en/collection/most-loved">View all <span>→</span></a>
       </div>
-      <div class="product-grid">
+      <div class="product-grid" tabindex="0" aria-label="Most loved products">
         <article class="product-card" data-name="Lumiere Skin Elixir">
           <a class="product-image" href="https://www.zerro.online/en/product/lumiere-skin-elixir"><img src="assets/product-skin-elixir.png" alt="Lumiere Skin Elixir" loading="lazy"><span class="discount">4% off</span></a>
           <div class="product-info"><a class="product-name" href="https://www.zerro.online/en/product/lumiere-skin-elixir">Lumiere Skin Elixir</a><p class="price">₹999 <del>₹1,050</del></p><a class="add-button" href="https://www.zerro.online/en/product/lumiere-skin-elixir">View product</a></div>
@@ -155,6 +156,11 @@
           <div class="product-info"><a class="product-name" href="https://www.zerro.online/en/product/mileora-instant-health-mix-for-adults">Mileora Instant Health Mix</a><p class="price">₹439 <del>₹749</del></p><a class="add-button" href="https://www.zerro.online/en/product/mileora-instant-health-mix-for-adults">View product</a></div>
         </article>
       </div>
+      <div class="product-carousel-controls" role="group" aria-label="Most loved product carousel">
+        <button class="product-carousel-arrow" type="button" data-carousel-direction="previous" aria-label="Scroll products left">←</button>
+        <div class="product-carousel-pagination" aria-label="Choose product carousel position"></div>
+        <button class="product-carousel-arrow" type="button" data-carousel-direction="next" aria-label="Scroll products right">→</button>
+      </div>
     </section>
 
     <section class="editorial-banner page-width">
@@ -167,7 +173,7 @@
         <div><p class="eyebrow">Fresh finds from Indian makers</p><h2>New Arrivals</h2></div>
         <a class="text-link" href="https://www.zerro.online/en/collection/new-arrivals">View all <span>→</span></a>
       </div>
-      <div class="product-grid">
+      <div class="product-grid" tabindex="0" aria-label="New arrivals products">
         <article class="product-card" data-name="Shanthini Panchakavya Vilakku">
           <a class="product-image" href="https://www.zerro.online/en/product/shanthini-panchakavya-vilakku-or-traditional-panchagavya"><img src="assets/product-shanthini-vilakku.png" alt="Shanthini Panchakavya Vilakku" loading="lazy"></a>
           <div class="product-info"><a class="product-name" href="https://www.zerro.online/en/product/shanthini-panchakavya-vilakku-or-traditional-panchagavya">Shanthini Panchakavya Vilakku</a><p class="price">₹270</p><a class="add-button" href="https://www.zerro.online/en/product/shanthini-panchakavya-vilakku-or-traditional-panchagavya">View product</a></div>
@@ -189,6 +195,11 @@
           <div class="product-info"><a class="product-name" href="https://www.zerro.online/en/product/village-rice">Village Rice</a><p class="price">₹1,250 <del>₹1,500</del></p><a class="add-button" href="https://www.zerro.online/en/product/village-rice">View product</a></div>
         </article>
       </div>
+      <div class="product-carousel-controls" role="group" aria-label="New arrivals product carousel">
+        <button class="product-carousel-arrow" type="button" data-carousel-direction="previous" aria-label="Scroll products left">←</button>
+        <div class="product-carousel-pagination" aria-label="Choose product carousel position"></div>
+        <button class="product-carousel-arrow" type="button" data-carousel-direction="next" aria-label="Scroll products right">→</button>
+      </div>
     </section>
 
     <section class="story-section page-width">
@@ -201,7 +212,7 @@
         <div><p class="eyebrow">Popular picks from Zerro</p><h2>Now trending <span aria-hidden="true">📈</span></h2></div>
         <a class="text-link" href="https://www.zerro.online/en/collection/now-trending">View all <span>→</span></a>
       </div>
-      <div class="product-grid">
+      <div class="product-grid" tabindex="0" aria-label="Now trending products">
         <article class="product-card" data-name="Love Lavender Glow Soap Pack of 2">
           <a class="product-image" href="https://www.zerro.online/en/product/love-lavender-glow-handcrafted-lavender-soap"><img src="assets/product-lavender-glow.png" alt="Love Lavender Glow Soap Pack of 2" loading="lazy"></a>
           <div class="product-info"><a class="product-name" href="https://www.zerro.online/en/product/love-lavender-glow-handcrafted-lavender-soap">Love Lavender Glow Soap Pack of 2</a><p class="price">₹299</p><a class="add-button" href="https://www.zerro.online/en/product/love-lavender-glow-handcrafted-lavender-soap">View product</a></div>
@@ -222,6 +233,11 @@
           <a class="product-image" href="https://www.zerro.online/en/product/tender-bloom-softly-whipped-body-butter-45g"><img src="assets/product-tender-bloom.png" alt="Tender Bloom Softly Whipped Body Butter 45G" loading="lazy"></a>
           <div class="product-info"><a class="product-name" href="https://www.zerro.online/en/product/tender-bloom-softly-whipped-body-butter-45g">Tender Bloom Softly Whipped Body Butter 45G</a><p class="price">₹499</p><a class="add-button" href="https://www.zerro.online/en/product/tender-bloom-softly-whipped-body-butter-45g">View product</a></div>
         </article>
+      </div>
+      <div class="product-carousel-controls" role="group" aria-label="Now trending product carousel">
+        <button class="product-carousel-arrow" type="button" data-carousel-direction="previous" aria-label="Scroll products left">←</button>
+        <div class="product-carousel-pagination" aria-label="Choose product carousel position"></div>
+        <button class="product-carousel-arrow" type="button" data-carousel-direction="next" aria-label="Scroll products right">→</button>
       </div>
     </section>
 

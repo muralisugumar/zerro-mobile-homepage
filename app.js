@@ -26,11 +26,15 @@
   const heroLink = document.querySelector('.hero-link');
   const heroDots = [...document.querySelectorAll('.hero-dot')];
   const heroArrows = [...document.querySelectorAll('.hero-arrow')];
+  const heroAutoplayButton = document.querySelector('.hero-autoplay');
   const hero = document.querySelector('.hero');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeHeroIndex = 0;
   let transitionTimer;
+  let autoplayTimer;
   let touchStartX = null;
   let ignoreHeroClick = false;
+  let autoplayPaused = false;
 
   heroSlides.slice(1).forEach(({ image }) => {
     const preload = new Image();
@@ -60,14 +64,47 @@
     }, 120);
   };
 
-  heroDots.forEach((dot, index) => dot.addEventListener('click', () => showHeroSlide(index)));
+  const stopHeroAutoplay = () => window.clearTimeout(autoplayTimer);
+  const scheduleHeroAutoplay = () => {
+    stopHeroAutoplay();
+    if (autoplayPaused || reducedMotion.matches || document.hidden || !hero) return;
+    const playToggleIsFocused = document.activeElement === heroAutoplayButton;
+    if (!playToggleIsFocused && (hero.matches(':hover') || hero.contains(document.activeElement))) return;
+    autoplayTimer = window.setTimeout(() => {
+      showHeroSlide(activeHeroIndex + 1);
+      scheduleHeroAutoplay();
+    }, 3000);
+  };
+
+  heroDots.forEach((dot, index) => dot.addEventListener('click', () => {
+    showHeroSlide(index);
+    scheduleHeroAutoplay();
+  }));
   heroArrows.forEach((arrow) => arrow.addEventListener('click', () => {
     showHeroSlide(activeHeroIndex + (arrow.dataset.heroDirection === 'previous' ? -1 : 1));
+    scheduleHeroAutoplay();
   }));
+  heroAutoplayButton?.addEventListener('click', () => {
+    autoplayPaused = !autoplayPaused;
+    heroAutoplayButton.setAttribute('aria-pressed', String(autoplayPaused));
+    heroAutoplayButton.setAttribute('aria-label', autoplayPaused ? 'Play banner autoplay' : 'Pause banner autoplay');
+    heroAutoplayButton.textContent = autoplayPaused ? '▶' : 'Ⅱ';
+    scheduleHeroAutoplay();
+  });
+
+  hero?.addEventListener('mouseenter', stopHeroAutoplay);
+  hero?.addEventListener('mouseleave', scheduleHeroAutoplay);
+  hero?.addEventListener('focusin', stopHeroAutoplay);
+  hero?.addEventListener('focusout', (event) => {
+    if (!hero.contains(event.relatedTarget)) scheduleHeroAutoplay();
+  });
+  document.addEventListener('visibilitychange', scheduleHeroAutoplay);
+  reducedMotion.addEventListener?.('change', scheduleHeroAutoplay);
 
   hero?.addEventListener('pointerdown', (event) => {
-    if (event.target.closest('.hero-controls')) return;
+    if (event.target.closest('.hero-controls, .hero-arrow')) return;
     touchStartX = event.clientX;
+    if (event.pointerType === 'touch') stopHeroAutoplay();
   });
   hero?.addEventListener('pointerup', (event) => {
     if (touchStartX === null) return;
@@ -77,12 +114,77 @@
     ignoreHeroClick = true;
     showHeroSlide(activeHeroIndex + (distance < 0 ? 1 : -1));
     window.setTimeout(() => { ignoreHeroClick = false; }, 500);
+    scheduleHeroAutoplay();
   });
-  hero?.addEventListener('pointercancel', () => { touchStartX = null; });
+  hero?.addEventListener('pointercancel', () => { touchStartX = null; scheduleHeroAutoplay(); });
   heroLink?.addEventListener('click', (event) => {
     if (!ignoreHeroClick) return;
     event.preventDefault();
     ignoreHeroClick = false;
+  });
+  scheduleHeroAutoplay();
+
+  const productCarousels = [];
+  document.querySelectorAll('.product-section').forEach((section) => {
+    const grid = section.querySelector('.product-grid');
+    const controls = section.querySelector('.product-carousel-controls');
+    if (!grid || !controls) return;
+
+    const pagination = controls.querySelector('.product-carousel-pagination');
+    const previous = controls.querySelector('[data-carousel-direction="previous"]');
+    const next = controls.querySelector('[data-carousel-direction="next"]');
+    const carousel = { grid, controls, pagination, previous, next, dots: [] };
+    productCarousels.push(carousel);
+
+    const update = () => {
+      const cards = [...grid.querySelectorAll('.product-card:not([hidden])')];
+      const styles = window.getComputedStyle(grid);
+      const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      const step = cards[0] ? cards[0].getBoundingClientRect().width + gap : grid.clientWidth;
+      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+      const pageCount = maxScroll > 2 && step > 0 ? Math.round(maxScroll / step) + 1 : 1;
+
+      if (carousel.dots.length !== pageCount) {
+        pagination.replaceChildren();
+        carousel.dots = Array.from({ length: pageCount }, (_, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'product-carousel-dot';
+          dot.setAttribute('aria-label', `Show product position ${index + 1} of ${pageCount}`);
+          dot.addEventListener('click', () => {
+            const target = index === pageCount - 1 ? maxScroll : Math.min(index * step, maxScroll);
+            grid.scrollTo({ left: target, behavior: 'smooth' });
+          });
+          pagination.append(dot);
+          return dot;
+        });
+      }
+
+      const activeIndex = Math.min(carousel.dots.length - 1, Math.round(grid.scrollLeft / (step || 1)));
+      carousel.dots.forEach((dot, index) => {
+        const active = index === activeIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+      previous.disabled = grid.scrollLeft <= 2;
+      next.disabled = grid.scrollLeft >= maxScroll - 2;
+      controls.hidden = cards.length < 2 || maxScroll <= 2;
+    };
+
+    previous.addEventListener('click', () => {
+      const card = grid.querySelector('.product-card:not([hidden])');
+      const gap = parseFloat(window.getComputedStyle(grid).columnGap) || 0;
+      if (card) grid.scrollBy({ left: -(card.getBoundingClientRect().width + gap), behavior: 'smooth' });
+    });
+    next.addEventListener('click', () => {
+      const card = grid.querySelector('.product-card:not([hidden])');
+      const gap = parseFloat(window.getComputedStyle(grid).columnGap) || 0;
+      if (card) grid.scrollBy({ left: card.getBoundingClientRect().width + gap, behavior: 'smooth' });
+    });
+    grid.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    carousel.update = update;
+    update();
   });
 
   const searchForm = document.querySelector('#search-form');
@@ -104,6 +206,10 @@
       card.hidden = !match;
       if (match) visible += 1;
     });
+    productCarousels.forEach(({ grid, update }) => {
+      grid.scrollLeft = 0;
+      update();
+    });
 
     if (!resultNote) {
       resultNote = document.createElement('p');
@@ -120,6 +226,10 @@
   searchInput?.addEventListener('input', () => {
     if (!searchInput.value.trim()) {
       productCards.forEach((card) => { card.hidden = false; });
+      productCarousels.forEach(({ grid, update }) => {
+        grid.scrollLeft = 0;
+        update();
+      });
       if (resultNote) resultNote.textContent = '';
     }
   });
