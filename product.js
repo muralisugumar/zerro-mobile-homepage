@@ -63,9 +63,31 @@
   };
 
   const formatPrice = (amount) => `₹${Number(amount).toLocaleString('en-IN')}`;
+  const videoStoryTypes = ['Product introduction', 'Customer testimonial', 'How to use', 'Product details', 'Brand story', 'In your routine'];
   const productKey = new URLSearchParams(window.location.search).get('product');
   const currentKey = products[productKey] ? productKey : 'lumiere-skin-elixir';
   const product = products[currentKey];
+  const productImage = `assets/${product.image}`;
+  const productVideoSection = `<section class="shoppable-section product-shoppable-section" aria-labelledby="product-videos-title">
+    <div class="shoppable-heading"><div><h2 id="product-videos-title">Product Stories</h2><p>Six short videos selected by the seller.</p></div></div>
+    <div class="shoppable-carousel" data-shoppable-carousel aria-label="${product.name} videos">
+      <button class="shoppable-arrow" type="button" data-shoppable-direction="previous" aria-label="Previous video">←</button>
+      <div class="shoppable-track" data-shoppable-track tabindex="0" aria-label="Swipe through product videos">
+        ${videoStoryTypes.map((storyType, index) => {
+          const story = product.videos?.[index] || {};
+          const title = story.title || storyType;
+          const placeholderPoster = `https://placehold.co/720x1280/34291f/f1e8d6/png?text=VIDEO+PREVIEW`;
+          const poster = story.poster || (story.videoUrl ? productImage : placeholderPoster);
+          const media = story.videoUrl
+            ? `<video class="shoppable-poster" controls playsinline preload="metadata" poster="${poster}" aria-label="${title} video for ${product.name}"><source src="${story.videoUrl}"></video>`
+            : `<img class="shoppable-poster" src="${poster}" alt="Portrait demo placeholder for ${title.toLowerCase()} of ${product.name}" loading="lazy"><span class="shoppable-demo-tag">MODEL DEMO</span>`;
+          return `<article class="shoppable-card" data-shoppable-slide><div class="shoppable-visual">${media}<a class="shoppable-product-thumb" href="#product-content" aria-label="View ${product.name}"><img src="${productImage}" alt=""></a></div><div class="shoppable-product-info"><p class="video-eyebrow">${title}</p><h3><a href="#product-content">${product.name}</a></h3><div class="shoppable-price"><strong>${formatPrice(product.price)}</strong>${product.mrp ? `<del>${formatPrice(product.mrp)}</del>` : ''}</div></div></article>`;
+        }).join('')}
+      </div>
+      <button class="shoppable-arrow" type="button" data-shoppable-direction="next" aria-label="Next video">→</button>
+    </div>
+    <div class="shoppable-controls" role="group" aria-label="Product video navigation"><div class="shoppable-pagination" data-shoppable-pagination aria-label="Choose a video"></div></div>
+  </section>`;
   const content = document.querySelector('#product-content');
   const cartCount = document.querySelector('[data-cart-count]');
   const cartPanel = document.querySelector('#preview-cart');
@@ -97,7 +119,6 @@
 
   const related = Object.entries(products).filter(([key]) => key !== currentKey).slice(0, 4);
   const discount = product.off || 0;
-  const productImage = `assets/${product.image}`;
 
   document.title = `${product.name} | Zerro Online`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${product.name} at Zerro. Explore product information, seller details and delivery options.`);
@@ -155,6 +176,7 @@
       </div>
     </section>
 
+    ${productVideoSection}
 
     <div class="product-sections">
       <section class="detail-section" aria-labelledby="maker-video-title">
