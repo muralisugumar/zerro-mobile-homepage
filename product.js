@@ -68,6 +68,25 @@
   const currentKey = products[productKey] ? productKey : 'lumiere-skin-elixir';
   const product = products[currentKey];
   const productImage = `assets/${product.image}`;
+  const packOptionsByProduct = {
+    'manjistha-radiance-soap-125-gm': [
+      { id: 'single', label: 'Pack of 1', unit: '₹299 / bar', quantity: 1, total: 299, compareAt: 378 },
+      { id: 'double', label: 'Pack of 2', unit: '₹284 / bar', quantity: 2, total: 568, compareAt: 756, badge: 'Popular' },
+      { id: 'value', label: 'Pack of 5', unit: '₹269 / bar', quantity: 5, total: 1345, compareAt: 1890, badge: 'Best value' }
+    ],
+    'avvas-almond-juiceberry-biscuits-250g-or-almond-ghee-cookie': [
+      { id: 'single', label: 'Pack of 1', unit: '₹275 / 250 g', quantity: 1, total: 275 },
+      { id: 'double', label: 'Pack of 2', unit: '₹260 / pack', quantity: 2, total: 520, badge: 'Popular' },
+      { id: 'value', label: 'Pack of 5', unit: '₹245 / pack', quantity: 5, total: 1225, badge: 'Best value' }
+    ],
+    'mileora-tummy-tea-powder-or-herbal-tea-for-digestion': [
+      { id: 'single', label: 'Pack of 1', unit: '₹399 / 60 g', quantity: 1, total: 399, compareAt: 629 },
+      { id: 'double', label: 'Pack of 2', unit: '₹379 / pack', quantity: 2, total: 758, compareAt: 1258, badge: 'Popular' },
+      { id: 'value', label: 'Pack of 5', unit: '₹359 / pack', quantity: 5, total: 1795, compareAt: 3145, badge: 'Best value' }
+    ]
+  };
+  const packOptions = packOptionsByProduct[currentKey] || [];
+  let selectedPack = packOptions[0] || null;
   const productVideoSection = `<section class="shoppable-section product-shoppable-section" aria-labelledby="product-videos-title">
     <div class="shoppable-heading"><div><h2 id="product-videos-title">Product Stories</h2><p>Six short videos selected by the seller.</p></div></div>
     <div class="shoppable-carousel" data-shoppable-carousel aria-label="${product.name} videos">
@@ -119,12 +138,15 @@
 
   const related = Object.entries(products).filter(([key]) => key !== currentKey).slice(0, 4);
   const discount = product.off || 0;
+  const initialTotal = selectedPack?.total ?? product.price;
+  const initialCompareAt = selectedPack?.compareAt ?? product.mrp;
+  const initialDiscount = initialCompareAt ? Math.round((1 - initialTotal / initialCompareAt) * 100) : 0;
 
   document.title = `${product.name} | Zerro Online`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${product.name} at Zerro. Explore product information, seller details and delivery options.`);
   document.querySelector('[data-breadcrumb-category]').textContent = product.category;
   document.querySelector('[data-product-title]').textContent = product.name;
-  document.querySelector('[data-sticky-price]').textContent = formatPrice(product.price);
+  document.querySelector('[data-sticky-price]').textContent = formatPrice(initialTotal);
 
   content.innerHTML = `
     <section class="product-layout" aria-labelledby="product-name">
@@ -158,10 +180,12 @@
         </section>
 
         <div class="price-area">
-          <div class="price-block"><strong class="current-price">${formatPrice(product.price)}</strong>${product.mrp ? `<span class="original-price">${formatPrice(product.mrp)}</span>${discount ? `<span class="discount-text">${discount}% off</span>` : ''}` : ''}</div>
-          <p class="tax-note">Price shown on the Zerro homepage preview. Confirm the final price and taxes with the live store.</p>
+          <div class="price-block"><strong class="current-price" data-current-price>${formatPrice(initialTotal)}</strong><span class="original-price" data-original-price ${initialCompareAt ? '' : 'hidden'}>${initialCompareAt ? formatPrice(initialCompareAt) : ''}</span><span class="discount-text" data-discount-text ${initialDiscount ? '' : 'hidden'}>${initialDiscount ? `${initialDiscount}% off` : ''}</span></div>
+          <p class="tax-note">Final price shown for the selected pack. Taxes and delivery are confirmed at checkout.</p>
           <div class="product-promo-row"><span class="product-promo">${icon('shield')}Secure checkout in the live store</span><span class="product-promo">${icon('truck')}Delivery options at checkout</span></div>
         </div>
+
+        ${packOptions.length ? `<section class="pack-selector" aria-labelledby="pack-selector-title"><div class="pack-selector-heading"><h2 id="pack-selector-title">Choose a pack</h2><span>Pack size</span></div><div class="pack-selector-grid" role="group" aria-label="Choose pack size">${packOptions.map((option, index) => `<button class="pack-option${index === 0 ? ' is-selected' : ''}" type="button" data-pack-option="${index}" aria-pressed="${index === 0}"><strong>${option.label}</strong><span>${option.unit}</span><small>${option.badge || ''}</small></button>`).join('')}</div><p class="pack-selection-status" data-pack-selection-status aria-live="polite">${selectedPack.label} selected · ${formatPrice(selectedPack.total)}</p></section>` : ''}
 
         <div class="qty-row"><span class="qty-label">Quantity</span><div class="qty-control" aria-label="Choose quantity"><button type="button" aria-label="Decrease quantity" data-quantity-minus>−</button><output data-quantity>1</output><button type="button" aria-label="Increase quantity" data-quantity-plus>+</button></div></div>
 
@@ -220,6 +244,31 @@
       </section>
     </div>`;
 
+  if (packOptions.length) {
+    const optionButtons = [...content.querySelectorAll('[data-pack-option]')];
+    const currentPrice = content.querySelector('[data-current-price]');
+    const originalPrice = content.querySelector('[data-original-price]');
+    const discountText = content.querySelector('[data-discount-text]');
+    const selectionStatus = content.querySelector('[data-pack-selection-status]');
+    optionButtons.forEach((button) => button.addEventListener('click', () => {
+      selectedPack = packOptions[Number(button.dataset.packOption)];
+      optionButtons.forEach((optionButton) => {
+        const isSelected = optionButton === button;
+        optionButton.classList.toggle('is-selected', isSelected);
+        optionButton.setAttribute('aria-pressed', String(isSelected));
+      });
+      currentPrice.textContent = formatPrice(selectedPack.total);
+      const compareAt = selectedPack.compareAt || 0;
+      originalPrice.hidden = !compareAt;
+      originalPrice.textContent = compareAt ? formatPrice(compareAt) : '';
+      const percentOff = compareAt ? Math.round((1 - selectedPack.total / compareAt) * 100) : 0;
+      discountText.hidden = !percentOff;
+      discountText.textContent = percentOff ? `${percentOff}% off` : '';
+      selectionStatus.textContent = `${selectedPack.label} selected · ${formatPrice(selectedPack.total)}`;
+      document.querySelector('[data-sticky-price]').textContent = formatPrice(selectedPack.total);
+    }));
+  }
+
   const announce = (message) => {
     toast.textContent = message;
     toast.classList.add('is-visible');
@@ -229,22 +278,41 @@
 
   const updateCart = () => {
     const cart = readCart();
-    const count = Object.values(cart).reduce((total, value) => total + Math.max(0, Number(value) || 0), 0);
+    const quantityOf = (value) => Math.max(0, Number(typeof value === 'object' && value ? value.quantity : value) || 0);
+    const count = Object.values(cart).reduce((total, value) => total + quantityOf(value), 0);
     if (cartCount) cartCount.textContent = count ? `${count} item${count === 1 ? '' : 's'}` : '₹0.00';
     if (cartEmpty) cartEmpty.hidden = count > 0;
-    if (cartItems) cartItems.innerHTML = Object.entries(cart).filter(([key, amount]) => Number(amount) > 0 && products[key]).map(([key, amount]) => {
+    if (cartItems) cartItems.innerHTML = Object.entries(cart).filter(([key, amount]) => quantityOf(amount) > 0 && products[key]).map(([key, amount]) => {
       const item = products[key];
-      return `<div class="cart-preview-item"><img src="assets/${item.image}" alt=""><span><b>${item.name}</b><small>Qty ${Number(amount)} · Preview item</small></span><strong>${formatPrice(item.price * Number(amount))}</strong></div>`;
+      const itemQuantity = quantityOf(amount);
+      const itemTotal = typeof amount === 'object' && amount ? Number(amount.totalPrice) || item.price * itemQuantity : item.price * itemQuantity;
+      const variantNote = typeof amount === 'object' && amount?.variantLabel ? ` · ${amount.variantLabel}` : '';
+      return `<div class="cart-preview-item"><img src="assets/${item.image}" alt=""><span><b>${item.name}</b><small>Qty ${itemQuantity}${variantNote} · Preview item</small></span><strong>${formatPrice(itemTotal)}</strong></div>`;
     }).join('');
   };
   updateCart();
 
   const addToCart = () => {
     const cart = readCart();
-    cart[currentKey] = (Number(cart[currentKey]) || 0) + quantity;
+    if (selectedPack) {
+      const existing = cart[currentKey];
+      const sameVariant = typeof existing === 'object' && existing?.variantId === selectedPack.id;
+      const legacySingleQuantity = typeof existing !== 'object' && selectedPack.quantity === 1 ? Number(existing) || 0 : 0;
+      const priorQuantity = sameVariant ? Number(existing.quantity) || 0 : legacySingleQuantity;
+      const priorTotal = sameVariant ? Number(existing.totalPrice) || 0 : legacySingleQuantity * selectedPack.total;
+      cart[currentKey] = {
+        quantity: priorQuantity + quantity,
+        totalPrice: priorTotal + selectedPack.total * quantity,
+        variantId: selectedPack.id,
+        variantLabel: selectedPack.label
+      };
+    } else {
+      const existing = cart[currentKey];
+      cart[currentKey] = (typeof existing === 'object' && existing ? Number(existing.quantity) || 0 : Number(existing) || 0) + quantity;
+    }
     localStorage.setItem('zerro-demo-cart', JSON.stringify(cart));
     updateCart();
-    announce(`${quantity} × ${product.name} added to the preview cart. Checkout is not connected.`);
+    announce(`${quantity} ${selectedPack ? `${selectedPack.label} ` : ''}${product.name} added to the preview cart. Checkout is not connected.`);
   };
   document.querySelectorAll('[data-add-cart]').forEach((button) => button.addEventListener('click', addToCart));
   document.querySelectorAll('[data-buy-now]').forEach((button) => button.addEventListener('click', () => announce('Checkout will connect to the live store when approved.')));
