@@ -147,16 +147,16 @@
   const initialTotal = selectedPack?.total ?? product.price;
   const initialCompareAt = selectedPack?.compareAt ?? product.mrp;
   const initialDiscount = initialCompareAt ? Math.round((1 - initialTotal / initialCompareAt) * 100) : 0;
-  const sampleTrustSection = currentKey === 'manjistha-radiance-soap-125-gm' ? `<section class="trust-assurance-grid" aria-label="Product and shopping assurances">
+  const sampleTrustSection = `<section class="trust-assurance-grid" aria-label="Product and shopping assurances">
     <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('return')}</span><h2>7-day easy return</h2><p>We pick it up from your door. Refund in 48 hours.</p></article>
     <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('quality')}</span><h2>Quality certified</h2><p>Every batch is tested before it ships.</p></article>
     <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('cash')}</span><h2>Cash on Delivery</h2><p>Pay when it reaches you. Check pincode above.</p></article>
     <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('support')}</span><h2>Help 24×7, 365 days</h2><p>Call, WhatsApp or chat in your language.</p></article>
     <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('lock')}</span><h2>Safe payment</h2><p>Your card and UPI details stay private.</p></article>
     <article class="trust-assurance-card trust-assurance-origin"><span class="trust-assurance-icon">${icon('flag')}</span><h2>Made in India</h2><p>Straight from verified Indian makers.</p></article>
-  </section>` : '';
+  </section>`;
 
-  const makerStorySection = currentKey === "manjistha-radiance-soap-125-gm" ? `
+  const makerStorySection = `
       <section class="detail-section maker-trust-section" aria-label="How the product is made and verified">
         <div class="maker-trust-layout">
           <div class="maker-process-column">
@@ -192,14 +192,6 @@
           <li><span>02</span><div><strong>Batch records</strong><p>Verified documents are shown when available.</p></div></li>
           <li><span>03</span><div><strong>Packed for delivery</strong><p>Order tracking details are shared after dispatch.</p></div></li>
         </ol>
-      </section>
-` : `
-      <section class="detail-section" aria-labelledby="maker-video-title">
-        <p class="section-kicker">Product story</p><h2 id="maker-video-title">See the product and its maker</h2>
-        <div class="maker-video-grid">
-          <div class="maker-story-card"><span class="maker-story-icon">${icon('play')}</span><strong>Product story video</strong><p>Brand and maker photos or video can be added here when supplied.</p></div>
-          <div class="maker-copy"><h3>Meet the maker</h3><div class="maker-placeholder"><span class="maker-placeholder-avatar">Z</span><span><b>${product.maker}</b><small>Seller story and location to be confirmed</small></span></div><p>${product.description}</p><p>Seller profile, product origin and verification information can be connected to the confirmed brand account.</p></div>
-        </div>
       </section>
 `;
 
