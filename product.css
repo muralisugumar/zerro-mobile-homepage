@@ -76,6 +76,14 @@
 .trust-points { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding-top: 13px; border-top: 1px solid #eee8df; }
 .trust-point { display: flex; align-items: center; gap: 7px; color: #61574c; font-size: 11px; line-height: 1.35; }
 .trust-point svg { width: 18px; height: 18px; flex: 0 0 18px; color: #86704a; }
+.trust-assurance-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; margin-top: 16px; }
+.trust-assurance-card { display: flex; min-width: 0; min-height: 145px; flex-direction: column; align-items: flex-start; padding: 14px; background: #fff; border: 1px solid #e5e7e6; border-radius: 11px; }
+.trust-assurance-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; margin-bottom: 8px; color: #087047; background: #e8f5ed; border-radius: 50%; }
+.trust-assurance-icon svg { width: 20px; height: 20px; }
+.trust-assurance-card h2 { margin: 0 0 6px; color: #242a27; font-size: 14px; font-weight: 700; line-height: 1.25; }
+.trust-assurance-card p { margin: 0; color: #626a66; font-size: 12px; line-height: 1.45; }
+.trust-assurance-origin { grid-column: 1 / -1; min-height: 104px; }
+.trust-assurance-origin .trust-assurance-icon { margin-bottom: 7px; }
 .product-sections { display: grid; gap: 18px; margin-top: 44px; }
 .detail-section { min-width: 0; padding: 22px; border: 1px solid #eee8df; border-radius: 15px; }
 .section-kicker { margin: 0 0 6px; color: #8a7654; font-size: 10px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
@@ -145,6 +153,8 @@
 .cart-preview-note { padding-top: 9px; border-top: 1px solid #f0ebe3; }
 
 @media (max-width: 900px) {
+  .trust-assurance-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .trust-assurance-origin { grid-column: 1 / -1; }
   .product-page { width: min(100% - 36px,720px); }
   .product-detail-page .utility-row, .product-detail-page .category-nav { display: none; }
   .product-detail-page .main-header { grid-template-columns: 36px minmax(0,1fr) 88px; grid-template-rows: 40px 42px; gap: 7px 10px; min-height: 0; padding-block: 8px 10px; }
@@ -169,6 +179,13 @@
 }
 
 @media (max-width: 620px) {
+  .trust-assurance-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 14px; }
+  .trust-assurance-card { min-height: 148px; padding: 11px; border-radius: 10px; }
+  .trust-assurance-icon { width: 36px; height: 36px; flex-basis: 36px; margin-bottom: 7px; }
+  .trust-assurance-icon svg { width: 18px; height: 18px; }
+  .trust-assurance-card h2 { font-size: 12px; }
+  .trust-assurance-card p { font-size: 11px; line-height: 1.4; }
+  .trust-assurance-origin { min-height: 0; grid-column: 1 / -1; }
   .product-page { width: calc(100% - 28px); padding-bottom: 20px; }
   .preview-note { margin-top: 14px; padding: 8px 10px; font-size: 10px; }
   .breadcrumbs { gap: 6px; padding: 12px 0; font-size: 10px; }
