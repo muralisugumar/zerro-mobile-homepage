@@ -249,7 +249,7 @@
         </form>
 
         <div class="purchase-actions"><button class="button button-light" type="button" data-add-cart>Add to cart</button><button class="button button-dark" type="button" data-buy-now>Buy now</button></div>
-        ${currentKey === 'manjistha-radiance-soap-125-gm' ? '' : `<div class="trust-points"><div class="trust-point">${icon('shield')}Secure payment</div><div class="trust-point">${icon('truck')}Tracked delivery</div><div class="trust-point">${icon('return')}Easy returns</div></div>`}
+        
       </div>
     </section>
 
