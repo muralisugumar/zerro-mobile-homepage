@@ -234,3 +234,54 @@
 @media (prefers-reduced-motion: reduce) {
   .product-toast, .related-card, .button, .pack-option { transition: none; }
 }
+
+
+/* Maker story and verification panel: sample product only */
+.maker-trust-layout { display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr); align-items: stretch; gap: 20px; }
+.maker-process-column { display: flex; min-width: 0; flex-direction: column; }
+.maker-process-column > h2, .maker-profile-section > h2 { margin: 0; color: var(--ink); font-size: 18px; line-height: 1.25; letter-spacing: -.02em; }
+.maker-process-video { position: relative; display: grid; min-width: 0; min-height: 360px; flex: 1 0 auto; place-items: center; margin-top: 12px; padding: 22px; overflow: hidden; color: var(--ink); background: linear-gradient(145deg,#f7f2e9,#eee4d3); border: 1px solid #e8dece; border-radius: 13px; cursor: pointer; text-align: center; }
+.maker-process-play { display: grid; width: 62px; height: 62px; place-items: center; color: #fff; background: var(--ink); border: 1px solid rgba(52,41,31,.12); border-radius: 50%; box-shadow: 0 7px 20px rgba(52,41,31,.18); }
+.maker-process-play svg { width: 21px; height: 21px; fill: currentColor; }
+.maker-process-caption { position: absolute; right: 18px; bottom: 38px; left: 18px; color: var(--ink); font-size: 13px; font-weight: 650; }
+.maker-process-duration { position: absolute; right: 18px; bottom: 15px; left: 18px; color: var(--ink-soft); font-size: 11px; text-align: left; }
+.maker-process-video:hover { border-color: var(--gold); }
+.maker-process-video:focus-visible, .maker-report-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.maker-trust-stack { display: grid; min-width: 0; align-content: start; gap: 14px; }
+.maker-profile-section { display: grid; gap: 10px; }
+.maker-profile-card { display: flex; min-width: 0; align-items: center; gap: 14px; padding: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.maker-profile-avatar { display: grid; width: 76px; height: 82px; flex: 0 0 76px; place-items: center; color: #806a46; background: linear-gradient(145deg,#f4eee4,#eae0cf); border-radius: 10px; font-family: Georgia,serif; font-size: 27px; }
+.maker-profile-card strong { display: block; color: var(--ink); font-size: 15px; }
+.maker-profile-card p { margin: 5px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
+.maker-verification-card { padding: 15px; background: #f8f4eb; border: 1px solid #e8dece; border-radius: 12px; }
+.maker-verification-card h3 { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.3; }
+.maker-verification-list { display: grid; gap: 9px; margin: 12px 0 13px; padding: 0; list-style: none; }
+.maker-verification-list li { display: flex; align-items: flex-start; gap: 9px; color: var(--ink); font-size: 12px; line-height: 1.4; }
+.maker-verification-list li > span { flex: 0 0 14px; color: #927244; font-size: 15px; font-weight: 750; line-height: 1.1; }
+.maker-report-button { display: flex; width: 100%; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; color: var(--ink); background: #fff; border: 1px solid #b99555; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700; transition: background .18s ease, border-color .18s ease; }
+.maker-report-button svg { width: 16px; height: 16px; color: #927244; }
+.maker-report-button:hover { background: #f1e6d2; border-color: #927244; }
+.maker-verification-note { margin: 8px 0 0; color: var(--ink-soft); font-size: 10px; line-height: 1.4; }
+.maker-process-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.maker-process-steps li { display: flex; min-width: 0; align-items: flex-start; gap: 10px; padding: 12px; background: #fbf8f2; border: 1px solid var(--line); border-radius: 10px; }
+.maker-process-steps li > span { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; color: #fff; background: var(--ink); border-radius: 50%; font-size: 10px; font-weight: 700; }
+.maker-process-steps strong { display: block; color: var(--ink); font-size: 12px; line-height: 1.3; }
+.maker-process-steps p { margin: 4px 0 0; color: var(--ink-soft); font-size: 11px; line-height: 1.4; }
+
+@media (max-width: 900px) {
+  .maker-trust-layout { gap: 14px; }
+  .maker-process-video { min-height: 340px; }
+  .maker-profile-card { gap: 10px; padding: 11px; }
+  .maker-profile-avatar { width: 64px; height: 72px; flex-basis: 64px; }
+  .maker-verification-card { padding: 13px; }
+}
+
+@media (max-width: 620px) {
+  .maker-trust-layout { grid-template-columns: minmax(0,1fr); gap: 17px; }
+  .maker-process-video { min-height: 0; aspect-ratio: 16 / 9; flex: none; }
+  .maker-trust-stack { gap: 12px; }
+  .maker-profile-card { padding: 12px; }
+  .maker-profile-avatar { width: 68px; height: 74px; flex-basis: 68px; }
+  .maker-process-steps { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .maker-process-steps li { padding: 10px 11px; }
+}
