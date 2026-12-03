@@ -287,6 +287,25 @@
 }
 
 
+.product-detail-page .account-icon {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  line-height: 0;
+}
+.product-detail-page .account-icon svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (max-width: 900px) {
   .product-detail-page .main-header { position: relative; }
   .product-detail-page .main-header .brand {
@@ -302,20 +321,13 @@
     transform: none;
   }
   .product-detail-page .header-actions .account-icon {
-    display: grid;
     width: 30px;
     height: 30px;
-    place-items: center;
-    line-height: 0;
+    flex-basis: 30px;
   }
   .product-detail-page .header-actions .account-icon svg {
-    display: block;
-    width: 34px;
-    height: 34px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.9;
   }
 }
