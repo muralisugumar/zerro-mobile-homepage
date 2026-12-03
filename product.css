@@ -154,7 +154,7 @@
   .trust-assurance-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .product-page { width: min(100% - 36px,720px); }
   .product-detail-page .utility-row, .product-detail-page .category-nav { display: none; }
-  .product-detail-page .main-header { grid-template-columns: 36px minmax(0,1fr) 88px; grid-template-rows: 40px 42px; gap: 7px 10px; min-height: 0; padding-block: 8px 10px; }
+  .product-detail-page .main-header { grid-template-columns: 36px minmax(0,1fr) 88px; grid-template-rows: 40px 42px; gap: 7px 10px; min-height: 0; padding-block: 0 10px; }
   .product-detail-page .menu-toggle { display: grid; grid-column: 1; grid-row: 1; width: 36px; height: 36px; place-items: center; padding: 0; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; }
   .product-detail-page .brand { width: 132px; grid-column: 2; grid-row: 1; }
   .product-detail-page .search-form { grid-column: 1 / -1; grid-row: 2; height: 42px; }
@@ -310,7 +310,7 @@
   .product-detail-page .main-header { position: relative; }
   .product-detail-page .main-header .brand {
     position: absolute;
-    top: 28px;
+    top: 20px;
     left: 0;
     right: 0;
     z-index: 2;
