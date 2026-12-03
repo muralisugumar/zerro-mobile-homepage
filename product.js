@@ -155,6 +155,53 @@
     <article class="trust-assurance-card trust-assurance-origin"><span class="trust-assurance-icon">${icon('flag')}</span><h2>Made in India</h2><p>Straight from verified Indian makers.</p></article>
   </section>` : '';
 
+  const makerStorySection = currentKey === "manjistha-radiance-soap-125-gm" ? `
+      <section class="detail-section maker-trust-section" aria-label="How the product is made and verified">
+        <div class="maker-trust-layout">
+          <div class="maker-process-column">
+            <h2>See how it is made</h2>
+            <button class="maker-process-video" type="button" data-maker-video aria-label="Preview the maker process video">
+              <span class="maker-process-play">${icon("play")}</span>
+              <span class="maker-process-caption">A short look at the making process</span>
+              <span class="maker-process-duration">Maker video · Coming soon</span>
+            </button>
+          </div>
+          <div class="maker-trust-stack">
+            <section class="maker-profile-section" aria-labelledby="maker-profile-title">
+              <h2 id="maker-profile-title">Meet the maker</h2>
+              <div class="maker-profile-card">
+                <span class="maker-profile-avatar" aria-hidden="true">${product.maker.slice(0,1)}</span>
+                <div><strong>${product.maker}</strong><p>Maker profile and location will be confirmed before approval.</p><p>We will share the maker’s own story here.</p></div>
+              </div>
+            </section>
+            <section class="maker-verification-card" aria-labelledby="maker-verification-title">
+              <h3 id="maker-verification-title">How Zerro keeps it trustworthy</h3>
+              <ul class="maker-verification-list">
+                <li><span aria-hidden="true">✓</span>Maker and product details reviewed</li>
+                <li><span aria-hidden="true">✓</span>Verified batch reports shown when supplied</li>
+                <li><span aria-hidden="true">✓</span>Clear packing and delivery tracking</li>
+              </ul>
+              <button class="maker-report-button" type="button" data-lab-report>${icon("document")}<span>View lab report (PDF)</span></button>
+              <p class="maker-verification-note">A verified report will appear here after the maker uploads it.</p>
+            </section>
+          </div>
+        </div>
+        <ol class="maker-process-steps" aria-label="Product making and verification steps">
+          <li><span>01</span><div><strong>Made by the maker</strong><p>Process details will be added once confirmed.</p></div></li>
+          <li><span>02</span><div><strong>Batch records</strong><p>Verified documents are shown when available.</p></div></li>
+          <li><span>03</span><div><strong>Packed for delivery</strong><p>Order tracking details are shared after dispatch.</p></div></li>
+        </ol>
+      </section>
+` : `
+      <section class="detail-section" aria-labelledby="maker-video-title">
+        <p class="section-kicker">Product story</p><h2 id="maker-video-title">See the product and its maker</h2>
+        <div class="maker-video-grid">
+          <div class="maker-story-card"><span class="maker-story-icon">${icon('play')}</span><strong>Product story video</strong><p>Brand and maker photos or video can be added here when supplied.</p></div>
+          <div class="maker-copy"><h3>Meet the maker</h3><div class="maker-placeholder"><span class="maker-placeholder-avatar">Z</span><span><b>${product.maker}</b><small>Seller story and location to be confirmed</small></span></div><p>${product.description}</p><p>Seller profile, product origin and verification information can be connected to the confirmed brand account.</p></div>
+        </div>
+      </section>
+`;
+
   document.title = `${product.name} | Zerro Online`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${product.name} at Zerro. Explore product information, seller details and delivery options.`);
   document.querySelector('[data-breadcrumb-category]').textContent = product.category;
@@ -180,20 +227,7 @@
           <div class="product-status-row"><span class="curated-pill">ZERRO CURATED</span><span class="sample-pill">Sample listing</span><span class="product-availability">Seller details pending approval</span></div>
           <h1 id="product-name">${product.name}</h1>
           <p class="product-maker">${product.maker} · ${product.category}</p>
-          <div class="product-rating"><span class="product-rating-stars" aria-hidden="true">☆☆☆☆☆</span><span>Reviews will appear here</span><a href="#reviews">See review section</a></div>
-        </div>
-
-        <section class="summary-panel" aria-labelledby="quick-summary-heading">
-          <h2 id="quick-summary-heading">Know this product at a glance</h2>
-          <ul class="summary-list">
-            <li><b>What it is</b><span>${product.description}</span></li>
-            <li><b>Listed by</b><span>Seller information will be added after confirmation.</span></li>
-            <li><b>Delivery</b><span>Options and delivery estimates depend on your location.</span></li>
-          </ul>
-        </section>
-
-        <div class="price-area">
-          <div class="price-block"><strong class="current-price" data-current-price>${formatPrice(initialTotal)}</strong><span class="original-price" data-original-price ${initialCompareAt ? '' : 'hidden'}>${initialCompareAt ? formatPrice(initialCompareAt) : ''}</span><span class="discount-text" data-discount-text ${initialDiscount ? '' : 'hidden'}>${initialDiscount ? `${initialDiscount}% off` : ''}</span></div>
+          <div class="product-rating"><span class="product-rating-stars" aria-hidden="true">☆☆☆☆☆</span><span>Reviews will appear here</span><a href="#reviews">See review section<      ${makerStorySection}="discount-text" data-discount-text ${initialDiscount ? '' : 'hidden'}>${initialDiscount ? `${initialDiscount}% off` : ''}</span></div>
           <p class="tax-note">Final price shown for the selected pack. Taxes and delivery are confirmed at checkout.</p>
           <div class="product-promo-row"><span class="product-promo">${icon('shield')}Secure checkout in the live store</span><span class="product-promo">${icon('truck')}Delivery options at checkout</span></div>
         </div>
@@ -289,6 +323,9 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3000);
   };
+
+  document.querySelector('[data-maker-video]')?.addEventListener('click', () => announce('The maker video will be added when the seller provides it.'));
+  document.querySelector('[data-lab-report]')?.addEventListener('click', () => announce('A verified lab report will appear here after the maker uploads it.'));
 
   const updateCart = () => {
     const cart = readCart();
