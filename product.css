@@ -310,11 +310,11 @@
   }
   .product-detail-page .header-actions .account-icon svg {
     display: block;
-    width: 28px;
-    height: 28px;
+    width: 34px;
+    height: 34px;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.1;
+    stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
