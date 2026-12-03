@@ -129,6 +129,11 @@
       shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
       truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
       return: '<path d="M4 11a8 8 0 1 1 2 6"/><path d="M4 5v6h6"/>',
+      quality: '<path d="M12 3l2.2 1.3 2.5-.1.7 2.4 1.8 1.7-.9 2.3.5 2.4-2.1 1.4-.9 2.3-2.5-.2L12 20l-2.2-1.3-2.5.1-.7-2.4-1.8-1.7.9-2.3-.5-2.4 2.1-1.4.9-2.3 2.5.2z"/><circle cx="12" cy="11" r="3"/>',
+      cash: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M7 9h.01M17 15h.01"/>',
+      support: '<path d="M3 13v-1a9 9 0 0 1 18 0v1"/><path d="M5 13h2v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2zm12 0h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2z"/><path d="M17 19c-.6 1.2-2 2-4 2"/>',
+      lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
+      flag: '<path d="M5 21V4m0 0h14l-2.5 4L19 12H5"/>',
       play: '<path d="M8 5v14l11-7z"/>',
       share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>',
       heart: '<path d="M20.8 8.8c0 5.4-8.8 10.6-8.8 10.6S3.2 14.2 3.2 8.8A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6z"/>'
@@ -141,6 +146,14 @@
   const initialTotal = selectedPack?.total ?? product.price;
   const initialCompareAt = selectedPack?.compareAt ?? product.mrp;
   const initialDiscount = initialCompareAt ? Math.round((1 - initialTotal / initialCompareAt) * 100) : 0;
+  const sampleTrustSection = currentKey === 'manjistha-radiance-soap-125-gm' ? `<section class="trust-assurance-grid" aria-label="Product and shopping assurances">
+    <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('return')}</span><h2>7-day easy return</h2><p>We pick it up from your door. Refund in 48 hours.</p></article>
+    <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('quality')}</span><h2>Quality certified</h2><p>Every batch is tested before it ships.</p></article>
+    <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('cash')}</span><h2>Cash on Delivery</h2><p>Pay when it reaches you. Check pincode above.</p></article>
+    <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('support')}</span><h2>Help 24×7, 365 days</h2><p>Call, WhatsApp or chat in your language.</p></article>
+    <article class="trust-assurance-card"><span class="trust-assurance-icon">${icon('lock')}</span><h2>Safe payment</h2><p>Your card and UPI details stay private.</p></article>
+    <article class="trust-assurance-card trust-assurance-origin"><span class="trust-assurance-icon">${icon('flag')}</span><h2>Made in India</h2><p>Straight from verified Indian makers.</p></article>
+  </section>` : '';
 
   document.title = `${product.name} | Zerro Online`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${product.name} at Zerro. Explore product information, seller details and delivery options.`);
@@ -196,10 +209,11 @@
         </form>
 
         <div class="purchase-actions"><button class="button button-light" type="button" data-add-cart>Add to cart</button><button class="button button-dark" type="button" data-buy-now>Buy now</button></div>
-        <div class="trust-points"><div class="trust-point">${icon('shield')}Secure payment</div><div class="trust-point">${icon('truck')}Tracked delivery</div><div class="trust-point">${icon('return')}Easy returns</div></div>
+        ${currentKey === 'manjistha-radiance-soap-125-gm' ? '' : `<div class="trust-points"><div class="trust-point">${icon('shield')}Secure payment</div><div class="trust-point">${icon('truck')}Tracked delivery</div><div class="trust-point">${icon('return')}Easy returns</div></div>`}
       </div>
     </section>
 
+    ${sampleTrustSection}
     ${productVideoSection}
 
     <div class="product-sections">
