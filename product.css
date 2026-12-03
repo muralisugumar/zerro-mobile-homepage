@@ -310,7 +310,7 @@
   .product-detail-page .main-header { position: relative; }
   .product-detail-page .main-header .brand {
     position: absolute;
-    top: 21px;
+    top: 28px;
     left: 0;
     right: 0;
     z-index: 2;
@@ -318,7 +318,7 @@
     margin-inline: auto;
     grid-column: auto;
     grid-row: auto;
-    transform: none;
+    transform: translateY(-50%);
   }
   .product-detail-page .header-actions .account-icon {
     width: 30px;
