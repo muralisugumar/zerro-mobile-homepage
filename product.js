@@ -135,6 +135,7 @@
       lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
       flag: '<path d="M5 21V4m0 0h14l-2.5 4L19 12H5"/>',
       play: '<path d="M8 5v14l11-7z"/>',
+      document: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/>',
       share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>',
       heart: '<path d="M20.8 8.8c0 5.4-8.8 10.6-8.8 10.6S3.2 14.2 3.2 8.8A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6z"/>'
     };
@@ -227,7 +228,20 @@
           <div class="product-status-row"><span class="curated-pill">ZERRO CURATED</span><span class="sample-pill">Sample listing</span><span class="product-availability">Seller details pending approval</span></div>
           <h1 id="product-name">${product.name}</h1>
           <p class="product-maker">${product.maker} · ${product.category}</p>
-          <div class="product-rating"><span class="product-rating-stars" aria-hidden="true">☆☆☆☆☆</span><span>Reviews will appear here</span><a href="#reviews">See review section<      ${makerStorySection}="discount-text" data-discount-text ${initialDiscount ? '' : 'hidden'}>${initialDiscount ? `${initialDiscount}% off` : ''}</span></div>
+          <div class="product-rating"><span class="product-rating-stars" aria-hidden="true">☆☆☆☆☆</span><span>Reviews will appear here</span><a href="#reviews">See review section</a></div>
+        </div>
+
+        <section class="summary-panel" aria-labelledby="quick-summary-heading">
+          <h2 id="quick-summary-heading">Know this product at a glance</h2>
+          <ul class="summary-list">
+            <li><b>What it is</b><span>${product.description}</span></li>
+            <li><b>Listed by</b><span>Seller information will be added after confirmation.</span></li>
+            <li><b>Delivery</b><span>Options and delivery estimates depend on your location.</span></li>
+          </ul>
+        </section>
+
+        <div class="price-area">
+          <div class="price-block"><strong class="current-price" data-current-price>${formatPrice(initialTotal)}</strong><span class="original-price" data-original-price ${initialCompareAt ? '' : 'hidden'}>${initialCompareAt ? formatPrice(initialCompareAt) : ''}</span><span class="discount-text" data-discount-text ${initialDiscount ? '' : 'hidden'}>${initialDiscount ? `${initialDiscount}% off` : ''}</span></div>
           <p class="tax-note">Final price shown for the selected pack. Taxes and delivery are confirmed at checkout.</p>
           <div class="product-promo-row"><span class="product-promo">${icon('shield')}Secure checkout in the live store</span><span class="product-promo">${icon('truck')}Delivery options at checkout</span></div>
         </div>
@@ -251,13 +265,7 @@
     ${productVideoSection}
 
     <div class="product-sections">
-      <section class="detail-section" aria-labelledby="maker-video-title">
-        <p class="section-kicker">Product story</p><h2 id="maker-video-title">See the product and its maker</h2>
-        <div class="maker-video-grid">
-          <div class="maker-story-card"><span class="maker-story-icon">${icon('play')}</span><strong>Product story video</strong><p>Brand and maker photos or video can be added here when supplied.</p></div>
-          <div class="maker-copy"><h3>Meet the maker</h3><div class="maker-placeholder"><span class="maker-placeholder-avatar">Z</span><span><b>${product.maker}</b><small>Seller story and location to be confirmed</small></span></div><p>${product.description}</p><p>Seller profile, product origin and verification information can be connected to the confirmed brand account.</p></div>
-        </div>
-      </section>
+      ${makerStorySection}
 
       <section class="detail-section" aria-labelledby="details-title">
         <p class="section-kicker">The essentials</p><h2 id="details-title">Product details</h2>
