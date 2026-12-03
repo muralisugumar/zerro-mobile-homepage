@@ -361,7 +361,7 @@ h2 { margin: 0; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.15; letter-s
   .main-header { position: relative; }
   .main-header .brand {
     position: absolute;
-    top: 21px;
+    top: 27px;
     left: 0;
     right: 0;
     z-index: 2;
@@ -369,7 +369,7 @@ h2 { margin: 0; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.15; letter-s
     margin-inline: auto;
     grid-column: auto;
     grid-row: auto;
-    transform: none;
+    transform: translateY(-50%);
   }
   .header-actions .account-action .account-icon {
     width: 30px;
