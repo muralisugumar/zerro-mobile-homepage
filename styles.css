@@ -335,3 +335,50 @@ h2 { margin: 0; font-size: clamp(23px, 2.3vw, 30px); line-height: 1.15; letter-s
 }
 
 .search-result-note { margin: 0 0 14px; color: #74695c; font-size: 13px; }
+
+
+/* Shared account icon and mobile header alignment */
+.account-action .account-icon {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  line-height: 0;
+}
+.account-action .account-icon svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 720px) {
+  .main-header { position: relative; }
+  .main-header .brand {
+    position: absolute;
+    top: 27px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    width: min(126px, calc(100% - 110px));
+    margin-inline: auto;
+    grid-column: auto;
+    grid-row: auto;
+    transform: none;
+  }
+  .header-actions .account-action .account-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+  .header-actions .account-action .account-icon svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.9;
+  }
+}
