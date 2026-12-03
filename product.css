@@ -285,3 +285,34 @@
   .maker-process-steps { grid-template-columns: minmax(0,1fr); gap: 8px; }
   .maker-process-steps li { padding: 10px 11px; }
 }
+
+
+@media (max-width: 900px) {
+  .product-detail-page .main-header { position: relative; }
+  .product-detail-page .brand {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    z-index: 2;
+    grid-column: auto;
+    grid-row: auto;
+    transform: translate(-50%,-50%);
+  }
+  .product-detail-page .header-actions .account-icon {
+    display: grid;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    line-height: 0;
+  }
+  .product-detail-page .account-icon svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
