@@ -310,7 +310,7 @@
   .product-detail-page .main-header { position: relative; }
   .product-detail-page .main-header .brand {
     position: absolute;
-    top: 28px;
+    top: 21px;
     left: 0;
     right: 0;
     z-index: 2;
