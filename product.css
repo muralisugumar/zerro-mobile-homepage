@@ -77,11 +77,11 @@
 .trust-point { display: flex; align-items: center; gap: 7px; color: #61574c; font-size: 11px; line-height: 1.35; }
 .trust-point svg { width: 18px; height: 18px; flex: 0 0 18px; color: #86704a; }
 .trust-assurance-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; margin-top: 16px; }
-.trust-assurance-card { display: flex; min-width: 0; min-height: 145px; flex-direction: column; align-items: flex-start; padding: 14px; background: #fff; border: 1px solid #e5e7e6; border-radius: 11px; }
-.trust-assurance-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; margin-bottom: 8px; color: #087047; background: #e8f5ed; border-radius: 50%; }
+.trust-assurance-card { display: flex; min-width: 0; min-height: 145px; flex-direction: column; align-items: flex-start; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; }
+.trust-assurance-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; margin-bottom: 8px; color: #76562d; background: #f4ead8; border-radius: 50%; }
 .trust-assurance-icon svg { width: 20px; height: 20px; }
-.trust-assurance-card h2 { margin: 0 0 6px; color: #242a27; font-size: 14px; font-weight: 700; line-height: 1.25; }
-.trust-assurance-card p { margin: 0; color: #626a66; font-size: 12px; line-height: 1.45; }
+.trust-assurance-card h2 { margin: 0 0 6px; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.25; }
+.trust-assurance-card p { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
 .trust-assurance-origin { grid-column: 1 / -1; min-height: 104px; }
 .trust-assurance-origin .trust-assurance-icon { margin-bottom: 7px; }
 .product-sections { display: grid; gap: 18px; margin-top: 44px; }
