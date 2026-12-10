@@ -446,3 +446,8 @@ body.cart-is-open { overflow: hidden; }
   .product-info-label small { font-size: 11px; }
   .product-info-panel { padding: 0 5px 16px 38px; font-size: 12px; line-height: 1.6; }
 }
+
+
+@media (max-width: 620px) {
+  .product-detail-page .whatsapp-float { right: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); }
+}
