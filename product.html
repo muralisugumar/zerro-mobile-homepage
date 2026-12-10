@@ -7,9 +7,9 @@
   <meta name="description" content="Explore product details, seller information and delivery options at Zerro.">
   <title>Product details | Zerro Online</title>
   <link rel="stylesheet" href="styles.css?v=logo-tight-20261203">
-  <link rel="stylesheet" href="product.css?v=cart-drawer-20261210a">
+  <link rel="stylesheet" href="product.css?v=cart-remove-20261210a">
   <link rel="stylesheet" href="shoppable.css">
-  <script src="product.js?v=cart-drawer-20261210a" defer></script>
+  <script src="product.js?v=cart-remove-20261210a" defer></script>
   <script src="shoppable.js" defer></script>
 </head>
 <body class="product-detail-page">
@@ -63,7 +63,8 @@
         </section>
       </div>
       <p class="cart-empty" data-cart-empty>Your bag is empty. Add a product to see your cart rewards.</p>
-      <div class="cart-preview-items" data-cart-items></div>
+      <div class="cart-preview-items" data-cart-items aria-live="polite"></div>
+      <p class="visually-hidden" data-cart-status role="status" aria-live="polite"></p>
       <div class="cart-gift-reward" data-cart-gift hidden>
         <img src="assets/product-lavender-glow.png" alt="">
         <div><span class="cart-kicker">YOUR CART GIFT</span><strong>Love Lavender Glow Soap</strong><small>Free gift unlocked</small></div>
