@@ -138,6 +138,9 @@
       document: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/>',
       share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>',
       heart: '<path d="M20.8 8.8c0 5.4-8.8 10.6-8.8 10.6S3.2 14.2 3.2 8.8A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6z"/>'
+      warning: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><path d="M12 16h.01"/>',
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
+      factory: '<path d="M3 21V9l6 3V9l6 3V5h6v16z"/><path d="M7 16h.01M11 16h.01M15 16h.01M19 16h.01"/>',
     };
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
   };
@@ -194,6 +197,37 @@
         </ol>
       </section>
 `;
+
+  const productInfoSection = `
+      <section class="detail-section product-information-section" aria-labelledby="product-information-title">
+        <h2 id="product-information-title">Product Information</h2>
+        <div class="product-info-accordions">
+          <section class="product-info-item">
+            <h3><button class="product-info-trigger" type="button" aria-expanded="true" aria-controls="product-info-know">
+              <span class="product-info-icon" aria-hidden="true">${icon("warning")}</span><span class="product-info-label"><span>Know your product</span></span><span class="product-info-chevron" aria-hidden="true"></span>
+            </button></h3>
+            <div class="product-info-panel" id="product-info-know"><p class="product-info-name">${product.name}</p><p>${product.description}</p></div>
+          </section>
+          <section class="product-info-item">
+            <h3><button class="product-info-trigger" type="button" aria-expanded="false" aria-controls="product-info-confidence">
+              <span class="product-info-icon" aria-hidden="true">${icon("quality")}</span><span class="product-info-label"><span>Shop with confidence</span><small>Authenticity, quality &amp; trust</small></span><span class="product-info-chevron" aria-hidden="true"></span>
+            </button></h3>
+            <div class="product-info-panel" id="product-info-confidence" hidden><p>Review the product, seller, and supporting details shown on this listing before you buy. Any available quality documents or certifications can be checked with the seller.</p></div>
+          </section>
+          <section class="product-info-item">
+            <h3><button class="product-info-trigger" type="button" aria-expanded="false" aria-controls="product-info-important">
+              <span class="product-info-icon" aria-hidden="true">${icon("info")}</span><span class="product-info-label"><span>Important information</span><small>Usage, safety &amp; legal details</small></span><span class="product-info-chevron" aria-hidden="true"></span>
+            </button></h3>
+            <div class="product-info-panel" id="product-info-important" hidden><ul><li>Check the product label for ingredients, usage, care, and safety details where applicable.</li><li>Follow any warnings and storage or handling instructions supplied with the product.</li><li>Refer to the packaging or seller listing for statutory and manufacturer information.</li></ul></div>
+          </section>
+          <section class="product-info-item">
+            <h3><button class="product-info-trigger" type="button" aria-expanded="false" aria-controls="product-info-manufacturer">
+              <span class="product-info-icon" aria-hidden="true">${icon("factory")}</span><span class="product-info-label"><span>From the manufacturer</span><small>Brand message &amp; craftsmanship</small></span><span class="product-info-chevron" aria-hidden="true"></span>
+            </button></h3>
+            <div class="product-info-panel" id="product-info-manufacturer" hidden><p class="product-info-name">${product.maker}</p><p>Manufacturer details, brand story, and craftsmanship information will appear here when confirmed for this listing.</p></div>
+          </section>
+        </div>
+      </section>`;
 
   document.title = `${product.name} | Zerro Online`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${product.name} at Zerro. Explore product information, seller details and delivery options.`);
@@ -270,6 +304,8 @@
           <div class="detail-row"><span>Ingredients / specs</span><span>Refer to the confirmed product label or seller listing.</span></div>
         </div>
       </section>
+
+      ${productInfoSection}
 
       <section class="detail-section" id="reviews" aria-labelledby="reviews-title">
         <p class="section-kicker">From the community</p><h2 id="reviews-title">Customer reviews</h2>
@@ -421,6 +457,17 @@
   document.querySelector('#delivery-pin').addEventListener('input', (event) => {
     event.target.value = event.target.value.replace(/\D/g, '').slice(0, 6);
   });
+
+  document.querySelectorAll('.product-info-trigger').forEach((button) => button.addEventListener('click', () => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.product-info-trigger').forEach((otherButton) => {
+      const otherPanel = document.getElementById(otherButton.getAttribute('aria-controls'));
+      const isOpen = otherButton === button ? !expanded : false;
+      otherButton.setAttribute('aria-expanded', String(isOpen));
+      otherPanel.hidden = !isOpen;
+    });
+  }));
 
   document.querySelectorAll('.faq-question').forEach((button) => button.addEventListener('click', () => {
     const answer = button.nextElementSibling;
