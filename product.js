@@ -247,15 +247,32 @@
   content.innerHTML = `
     <section class="product-layout" aria-labelledby="product-name">
       <div class="product-gallery">
-        <div class="product-hero-image">
-          <img src="${productImage}" alt="${product.name}" fetchpriority="high">
+        <div class="product-hero-image" data-gallery-stage>
+          <img src="${productImage}" alt="${product.name}" fetchpriority="high" data-gallery-main-image>
+          <div class="gallery-placeholder-stage" data-gallery-placeholder hidden aria-live="polite">
+            <span class="gallery-placeholder-art" aria-hidden="true">${icon('image')}</span>
+            <strong data-gallery-placeholder-title>Additional product photo</strong>
+            <span class="gallery-placeholder-copy" data-gallery-placeholder-copy>Vendor photo placeholder</span>
+            <span class="gallery-video-play" data-gallery-video-play hidden aria-hidden="true">${icon('play')}</span>
+          </div>
           <div class="gallery-actions"><button class="gallery-action" type="button" aria-label="Save ${product.name} to wishlist" aria-pressed="false" data-wishlist>${icon('heart')}</button><button class="gallery-action" type="button" aria-label="Share this product" data-share>${icon('share')}</button></div>
-          <span class="product-image-count">Product image</span>
+          <span class="product-image-count" data-gallery-count>01 / 04</span>
         </div>
-        <div class="gallery-thumbnails" aria-label="Product photos">
-          <button class="gallery-thumb" type="button" aria-label="View product image" aria-pressed="true"><img src="${productImage}" alt=""></button>
+        <div class="gallery-thumbnails" role="group" aria-label="Product photos and video">
+          <button class="gallery-thumb is-active" type="button" aria-label="View main product photo" aria-pressed="true" data-gallery-item data-gallery-kind="image" data-gallery-src="${productImage}">
+            <img src="${productImage}" alt="">
+          </button>
+          <button class="gallery-thumb gallery-thumb-placeholder" type="button" aria-label="Preview additional product photo placeholder" aria-pressed="false" data-gallery-item data-gallery-kind="placeholder" data-gallery-title="Product detail photo" data-gallery-copy="Vendor image placeholder">
+            <span class="gallery-thumb-art" aria-hidden="true">${icon('image')}</span><span class="gallery-thumb-label">Detail</span>
+          </button>
+          <button class="gallery-thumb gallery-thumb-placeholder" type="button" aria-label="Preview product-in-use photo placeholder" aria-pressed="false" data-gallery-item data-gallery-kind="placeholder" data-gallery-title="Product in use" data-gallery-copy="Vendor image placeholder">
+            <span class="gallery-thumb-art" aria-hidden="true">${icon('image')}</span><span class="gallery-thumb-label">In use</span>
+          </button>
+          <button class="gallery-thumb gallery-thumb-placeholder gallery-thumb-video" type="button" aria-label="Preview product video placeholder" aria-pressed="false" data-gallery-item data-gallery-kind="video" data-gallery-title="Product video" data-gallery-copy="Demo preview · replace with vendor video">
+            <span class="gallery-thumb-art" aria-hidden="true">${icon('play')}</span><span class="gallery-thumb-label">Video</span>
+          </button>
         </div>
-        <p class="gallery-caption">Product image from the Zerro homepage preview.</p>
+        <p class="gallery-caption">Select a thumbnail to preview. Sample media placeholders can be replaced with vendor photos and video.</p>
       </div>
 
       <div class="product-summary">
@@ -523,6 +540,39 @@
     quantity = Math.min(99, quantity + 1);
     document.querySelector('[data-quantity]').textContent = String(quantity);
   });
+
+  const galleryStage = document.querySelector('[data-gallery-stage]');
+  const galleryImage = galleryStage?.querySelector('[data-gallery-main-image]');
+  const galleryPlaceholder = galleryStage?.querySelector('[data-gallery-placeholder]');
+  const galleryPlaceholderTitle = galleryStage?.querySelector('[data-gallery-placeholder-title]');
+  const galleryPlaceholderCopy = galleryStage?.querySelector('[data-gallery-placeholder-copy]');
+  const galleryVideoPlay = galleryStage?.querySelector('[data-gallery-video-play]');
+  const galleryCount = galleryStage?.querySelector('[data-gallery-count]');
+  const galleryItems = [...document.querySelectorAll('[data-gallery-item]')];
+
+  galleryItems.forEach((item, index) => item.addEventListener('click', () => {
+    const isImage = item.dataset.galleryKind === 'image';
+    const isVideo = item.dataset.galleryKind === 'video';
+    galleryItems.forEach((other) => {
+      const isActive = other === item;
+      other.classList.toggle('is-active', isActive);
+      other.setAttribute('aria-pressed', String(isActive));
+    });
+    if (isImage) {
+      galleryImage.src = item.dataset.gallerySrc;
+      galleryImage.alt = product.name;
+      galleryImage.hidden = false;
+      galleryPlaceholder.hidden = true;
+    } else {
+      galleryImage.hidden = true;
+      galleryPlaceholderTitle.textContent = item.dataset.galleryTitle;
+      galleryPlaceholderCopy.textContent = item.dataset.galleryCopy;
+      galleryVideoPlay.hidden = !isVideo;
+      galleryPlaceholder.classList.toggle('is-video-preview', isVideo);
+      galleryPlaceholder.hidden = false;
+    }
+    galleryCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(galleryItems.length).padStart(2, '0')}`;
+  }));
 
   const wishlist = document.querySelector('[data-wishlist]');
   const savedWishlist = new Set(JSON.parse(localStorage.getItem('zerro-demo-wishlist') || '[]'));
