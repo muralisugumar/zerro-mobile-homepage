@@ -45,11 +45,37 @@
     </nav>
   </header>
 
-  <aside class="cart-popover" id="preview-cart" role="dialog" aria-label="Preview cart" hidden>
-    <div class="cart-popover-heading"><strong>Your preview cart</strong><button type="button" aria-label="Close cart" data-cart-close>×</button></div>
-    <p class="cart-empty" data-cart-empty>Your cart is empty. Add a product to try the preview.</p>
-    <div class="cart-preview-items" data-cart-items></div>
-    <p class="cart-preview-note">This preview cart is stored in this browser. Checkout and payment are not connected.</p>
+  <button class="cart-drawer-backdrop" id="cart-backdrop" type="button" aria-label="Close shopping bag" data-cart-close hidden></button>
+  <aside class="cart-drawer" id="preview-cart" role="dialog" aria-modal="true" aria-label="Your Shopping Bag" hidden>
+    <div class="cart-drawer-shell">
+      <header class="cart-drawer-header">
+        <div><span class="cart-kicker">ZERRO CART</span><h2>Your Shopping Bag</h2></div>
+        <button class="cart-close-button" type="button" aria-label="Close cart" data-cart-close>×</button>
+      </header>
+      <div class="cart-offer-stack" aria-label="Cart rewards">
+        <section class="cart-offer" data-offer-shipping>
+          <div class="cart-offer-top"><span class="cart-offer-mark" aria-hidden="true">↗</span><div><strong>Free shipping on ₹1,000+</strong><p data-shipping-copy>Add ₹1,000 to unlock free shipping.</p></div></div>
+          <div class="cart-progress" role="progressbar" aria-label="Free shipping progress" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"><span data-shipping-progress></span></div>
+        </section>
+        <section class="cart-offer cart-offer-gift" data-offer-gift>
+          <div class="cart-offer-top"><span class="cart-offer-mark" aria-hidden="true">✦</span><div><strong>Free Lavender soap on ₹2,500+</strong><p data-gift-copy>Add ₹2,500 to unlock your free gift.</p></div></div>
+          <div class="cart-progress" role="progressbar" aria-label="Free Lavender soap progress" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="0"><span data-gift-progress></span></div>
+        </section>
+      </div>
+      <p class="cart-empty" data-cart-empty>Your bag is empty. Add a product to see your cart rewards.</p>
+      <div class="cart-preview-items" data-cart-items></div>
+      <div class="cart-gift-reward" data-cart-gift hidden>
+        <img src="assets/product-lavender-glow.png" alt="">
+        <div><span class="cart-kicker">YOUR CART GIFT</span><strong>Love Lavender Glow Soap</strong><small>Free gift unlocked</small></div>
+        <span class="cart-gift-value">₹299 <b>FREE</b></span>
+      </div>
+      <div class="cart-drawer-footer">
+        <div class="cart-subtotal"><span>Subtotal</span><strong data-cart-subtotal>₹0</strong></div>
+        <p class="cart-preview-note">Shipping and gift eligibility are calculated from your preview cart subtotal. Checkout is not connected.</p>
+        <button class="cart-checkout-button" type="button" data-cart-checkout>Continue to checkout <span aria-hidden="true">→</span></button>
+        <button class="cart-continue-button" type="button" data-cart-close>Continue shopping</button>
+      </div>
+    </div>
   </aside>
 
   <main class="product-page page-width">
