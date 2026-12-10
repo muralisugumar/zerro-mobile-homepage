@@ -113,6 +113,15 @@
   const cartItems = document.querySelector('[data-cart-items]');
   const cartEmpty = document.querySelector('[data-cart-empty]');
   const cartToggle = document.querySelector('[data-cart-open]');
+  const cartBackdrop = document.querySelector('#cart-backdrop');
+  const cartSubtotal = document.querySelector('[data-cart-subtotal]');
+  const shippingCopy = document.querySelector('[data-shipping-copy]');
+  const shippingProgress = document.querySelector('[data-shipping-progress]');
+  const shippingProgressBar = document.querySelector('[data-offer-shipping] .cart-progress');
+  const giftCopy = document.querySelector('[data-gift-copy]');
+  const giftProgress = document.querySelector('[data-gift-progress]');
+  const giftProgressBar = document.querySelector('[data-offer-gift] .cart-progress');
+  const giftReward = document.querySelector('[data-cart-gift]');
   const stickyBar = document.querySelector('#sticky-buy');
   const toast = document.querySelector('#product-toast');
   const readCart = () => {
@@ -366,16 +375,48 @@
   const updateCart = () => {
     const cart = readCart();
     const quantityOf = (value) => Math.max(0, Number(typeof value === 'object' && value ? value.quantity : value) || 0);
-    const count = Object.values(cart).reduce((total, value) => total + quantityOf(value), 0);
-    if (cartCount) cartCount.textContent = count ? `${count} item${count === 1 ? '' : 's'}` : '₹0.00';
-    if (cartEmpty) cartEmpty.hidden = count > 0;
-    if (cartItems) cartItems.innerHTML = Object.entries(cart).filter(([key, amount]) => quantityOf(amount) > 0 && products[key]).map(([key, amount]) => {
+    const entries = Object.entries(cart).filter(([key, amount]) => quantityOf(amount) > 0 && products[key]);
+    const count = entries.reduce((total, [, value]) => total + quantityOf(value), 0);
+    const subtotal = entries.reduce((total, [key, amount]) => {
       const item = products[key];
       const itemQuantity = quantityOf(amount);
-      const itemTotal = typeof amount === 'object' && amount ? Number(amount.totalPrice) || item.price * itemQuantity : item.price * itemQuantity;
+      const itemTotal = typeof amount === 'object' && amount
+        ? (Number(amount.totalPrice) || item.price * itemQuantity)
+        : item.price * itemQuantity;
+      return total + itemTotal;
+    }, 0);
+    if (cartCount) cartCount.textContent = count ? `${count} item${count === 1 ? '' : 's'}` : '₹0.00';
+    if (cartEmpty) cartEmpty.hidden = count > 0;
+    if (cartSubtotal) cartSubtotal.textContent = formatPrice(subtotal);
+    if (cartItems) cartItems.innerHTML = entries.map(([key, amount]) => {
+      const item = products[key];
+      const itemQuantity = quantityOf(amount);
+      const itemTotal = typeof amount === 'object' && amount
+        ? (Number(amount.totalPrice) || item.price * itemQuantity)
+        : item.price * itemQuantity;
       const variantNote = typeof amount === 'object' && amount?.variantLabel ? ` · ${amount.variantLabel}` : '';
       return `<div class="cart-preview-item"><img src="assets/${item.image}" alt=""><span><b>${item.name}</b><small>Qty ${itemQuantity}${variantNote} · Preview item</small></span><strong>${formatPrice(itemTotal)}</strong></div>`;
     }).join('');
+
+    const shippingGoal = 1000;
+    const giftGoal = 2500;
+    const shippingUnlocked = subtotal >= shippingGoal;
+    const giftUnlocked = subtotal >= giftGoal;
+    const shippingRemaining = Math.max(0, shippingGoal - subtotal);
+    const giftRemaining = Math.max(0, giftGoal - subtotal);
+    if (shippingCopy) shippingCopy.textContent = shippingUnlocked
+      ? 'Free shipping unlocked for this order.'
+      : `Add ${formatPrice(shippingRemaining)} more to unlock free shipping.`;
+    if (giftCopy) giftCopy.textContent = giftUnlocked
+      ? 'Your free Lavender soap is unlocked.'
+      : `Add ${formatPrice(giftRemaining)} more to unlock your free gift.`;
+    if (shippingProgress) shippingProgress.style.width = `${Math.min(100, (subtotal / shippingGoal) * 100)}%`;
+    if (giftProgress) giftProgress.style.width = `${Math.min(100, (subtotal / giftGoal) * 100)}%`;
+    if (shippingProgressBar) shippingProgressBar.setAttribute('aria-valuenow', String(Math.min(shippingGoal, subtotal)));
+    if (giftProgressBar) giftProgressBar.setAttribute('aria-valuenow', String(Math.min(giftGoal, subtotal)));
+    document.querySelector('[data-offer-shipping]')?.classList.toggle('is-unlocked', shippingUnlocked);
+    document.querySelector('[data-offer-gift]')?.classList.toggle('is-unlocked', giftUnlocked);
+    if (giftReward) giftReward.hidden = !giftUnlocked;
   };
   updateCart();
 
@@ -404,23 +445,36 @@
   document.querySelectorAll('[data-add-cart]').forEach((button) => button.addEventListener('click', addToCart));
   document.querySelectorAll('[data-buy-now]').forEach((button) => button.addEventListener('click', () => announce('Checkout will connect to the live store when approved.')));
 
-  cartToggle?.addEventListener('click', () => {
-    cartPanel.hidden = !cartPanel.hidden;
-    cartToggle.setAttribute('aria-expanded', String(!cartPanel.hidden));
-  });
-  document.querySelector('[data-cart-close]')?.addEventListener('click', () => {
-    cartPanel.hidden = true;
-    cartToggle?.setAttribute('aria-expanded', 'false');
-    cartToggle?.focus();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !cartPanel.hidden) {
-      cartPanel.hidden = true;
-      cartToggle?.setAttribute('aria-expanded', 'false');
-      cartToggle?.focus();
+  const setCartOpen = (isOpen, returnFocus = true) => {
+    cartPanel.hidden = !isOpen;
+    if (cartBackdrop) cartBackdrop.hidden = !isOpen;
+    document.body.classList.toggle('cart-is-open', isOpen);
+    cartToggle?.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) document.querySelector('.cart-close-button')?.focus({ preventScroll: true });
+    else if (returnFocus) cartToggle?.focus({ preventScroll: true });
+  };
+  cartToggle?.addEventListener('click', () => setCartOpen(cartPanel.hidden));
+  document.querySelectorAll('[data-cart-close]').forEach((button) => button.addEventListener('click', () => setCartOpen(false)));
+  document.querySelector('[data-cart-checkout]')?.addEventListener('click', () => announce('Checkout will connect to the live store when approved.'));
+  cartPanel?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setCartOpen(false);
+    }
+    if (event.key === 'Tab') {
+      const focusable = [...cartPanel.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
-
   document.querySelector('[data-quantity-minus]').addEventListener('click', () => {
     quantity = Math.max(1, quantity - 1);
     document.querySelector('[data-quantity]').textContent = String(quantity);
