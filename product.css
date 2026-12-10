@@ -451,3 +451,103 @@ body.cart-is-open { overflow: hidden; }
 @media (max-width: 620px) {
   .product-detail-page .whatsapp-float { right: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); }
 }
+
+
+/* Product gallery media previews */
+.product-hero-image [data-gallery-main-image][hidden],
+.gallery-placeholder-stage[hidden],
+.gallery-video-play[hidden] { display: none !important; }
+.gallery-placeholder-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(202,174,128,.17), transparent 34%),
+    radial-gradient(ellipse at 84% 76%, rgba(121,94,60,.10), transparent 36%),
+    linear-gradient(145deg, #f5f0e7, #ebe2d4);
+  text-align: center;
+}
+.gallery-placeholder-stage::before,
+.gallery-placeholder-stage::after {
+  position: absolute;
+  width: 42%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(126,99,62,.13);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.gallery-placeholder-stage::before { top: 12%; left: 8%; }
+.gallery-placeholder-stage::after { right: 7%; bottom: 8%; width: 29%; }
+.gallery-placeholder-art {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  color: #80643c;
+  background: rgba(255,255,255,.74);
+  border: 1px solid rgba(126,99,62,.18);
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(52,41,31,.08);
+}
+.gallery-placeholder-art svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.gallery-placeholder-stage > strong { font-size: 16px; line-height: 1.3; }
+.gallery-placeholder-copy { color: var(--ink-soft); font-size: 12px; }
+.gallery-video-play {
+  position: absolute;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  color: #fff;
+  background: var(--ink);
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(52,41,31,.2);
+}
+.gallery-video-play svg { width: 20px; height: 20px; fill: currentColor; }
+.gallery-placeholder-stage.is-video-preview .gallery-placeholder-art { opacity: .6; }
+.gallery-thumbnails {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1px 1px 3px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.gallery-thumbnails::-webkit-scrollbar { display: none; }
+.gallery-thumb {
+  position: relative;
+  width: clamp(64px, 12vw, 82px);
+  height: clamp(64px, 12vw, 82px);
+  flex-basis: clamp(64px, 12vw, 82px);
+  scroll-snap-align: start;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.gallery-thumb:hover { transform: translateY(-1px); }
+.gallery-thumb:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.gallery-thumb.is-active { border-color: var(--ink); box-shadow: 0 0 0 2px rgba(52,41,31,.10); }
+.gallery-thumb-placeholder { align-content: center; gap: 3px; color: #76664f; background: linear-gradient(145deg,#f4efe6,#e9e0d2); border-color: #e5dac7; }
+.gallery-thumb-art { display: grid; width: 25px; height: 25px; place-items: center; color: #80643c; }
+.gallery-thumb-art svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.gallery-thumb-label { font-size: 9px; font-weight: 700; line-height: 1; }
+.gallery-thumb-video { color: #fff; background: linear-gradient(145deg,#493a2b,#261e18); border-color: #493a2b; }
+.gallery-thumb-video .gallery-thumb-art { color: #fff; }
+.gallery-thumb-video .gallery-thumb-art svg { fill: currentColor; }
+.gallery-caption { max-width: 58ch; line-height: 1.45; }
+@media (max-width: 620px) {
+  .gallery-thumbnails { gap: 8px; margin-top: 9px; }
+  .gallery-thumb { width: 66px; height: 66px; flex-basis: 66px; border-radius: 9px; }
+  .gallery-placeholder-stage { gap: 8px; padding: 20px; }
+  .gallery-placeholder-art { width: 62px; height: 62px; border-radius: 18px; }
+  .gallery-placeholder-stage > strong { font-size: 14px; }
+  .gallery-placeholder-copy { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-thumb { transition: none; }
+}
