@@ -292,7 +292,17 @@
         </form>
 
         <div class="purchase-actions"><button class="button button-light" type="button" data-add-cart>Add to cart</button><button class="button button-dark" type="button" data-buy-now>Buy now</button></div>
-        
+        <section class="direct-order-panel" aria-label="Order directly with Zerro">
+          <p class="direct-order-caption">Prefer to order directly?</p>
+          <div class="direct-order-buttons">
+            <a class="direct-order-button direct-order-whatsapp" data-whatsapp-order href="https://api.whatsapp.com/send?phone=919150390590&amp;text=Hi%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" aria-label="Order ${product.name} on WhatsApp">
+              <span class="direct-order-icon direct-order-icon-wa" aria-hidden="true">WA</span><span>Order on WhatsApp</span><span class="direct-order-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="direct-order-button direct-order-call" href="tel:+919150390590" aria-label="Call Zerro to order">
+              <span class="direct-order-icon direct-order-icon-call" aria-hidden="true">☎</span><span>Call to Order</span>
+            </a>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -461,6 +471,19 @@
   };
   document.querySelectorAll('[data-add-cart]').forEach((button) => button.addEventListener('click', addToCart));
   document.querySelectorAll('[data-buy-now]').forEach((button) => button.addEventListener('click', () => announce('Checkout will connect to the live store when approved.')));
+
+  const whatsappOrderLink = document.querySelector('[data-whatsapp-order]');
+  whatsappOrderLink?.addEventListener('click', () => {
+    const selectedLabel = selectedPack?.label || product.pack || 'Standard';
+    const selectedTotal = (selectedPack?.total ?? product.price) * quantity;
+    const orderMessage = [
+      `Hi, I’d like to place an order for ${product.name}.`,
+      `Pack: ${selectedLabel}`,
+      `Quantity: ${quantity}`,
+      `Listed total: ${formatPrice(selectedTotal)}`
+    ].join('\n');
+    whatsappOrderLink.href = `https://api.whatsapp.com/send?phone=919150390590&text=${encodeURIComponent(orderMessage)}`;
+  });
 
   const setCartOpen = (isOpen, returnFocus = true) => {
     cartPanel.hidden = !isOpen;
