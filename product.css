@@ -305,6 +305,7 @@ body.cart-is-open { overflow: hidden; }
   .purchase-actions { gap: 7px; }
   .direct-order-panel { gap: 7px; padding: 10px; }
   .direct-order-buttons { gap: 7px; }
+  .direct-order-buttons { grid-template-columns: minmax(0,1fr); }
   .direct-order-button { min-height: 44px; gap: 5px; padding-inline: 7px; font-size: 11px; }
   .direct-order-icon { width: 19px; height: 19px; flex-basis: 19px; }
   .purchase-actions .button { padding-inline: 8px; font-size: 12px; }
