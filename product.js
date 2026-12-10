@@ -395,7 +395,7 @@
         ? (Number(amount.totalPrice) || item.price * itemQuantity)
         : item.price * itemQuantity;
       const variantNote = typeof amount === 'object' && amount?.variantLabel ? ` · ${amount.variantLabel}` : '';
-      return `<div class="cart-preview-item"><img src="assets/${item.image}" alt=""><span><b>${item.name}</b><small>Qty ${itemQuantity}${variantNote} · Preview item</small></span><strong>${formatPrice(itemTotal)}</strong></div>`;
+      return `<div class="cart-preview-item"><img src="assets/${item.image}" alt=""><span class="cart-item-details"><b>${item.name}</b><small>Qty ${itemQuantity}${variantNote} · Preview item</small><button class="cart-item-remove" type="button" data-cart-remove="${key}" aria-label="Remove ${item.name} from cart"><span aria-hidden="true">×</span><span>Remove</span></button></span><strong>${formatPrice(itemTotal)}</strong></div>`;
     }).join('');
 
     const shippingGoal = 1000;
@@ -419,6 +419,23 @@
     if (giftReward) giftReward.hidden = !giftUnlocked;
   };
   updateCart();
+
+  cartItems?.addEventListener('click', (event) => {
+    const removeButton = event.target.closest('[data-cart-remove]');
+    if (!removeButton) return;
+
+    const key = removeButton.dataset.cartRemove;
+    const item = products[key];
+    const cart = readCart();
+    if (!item || !Object.prototype.hasOwnProperty.call(cart, key)) return;
+
+    delete cart[key];
+    localStorage.setItem('zerro-demo-cart', JSON.stringify(cart));
+    updateCart();
+    const status = document.querySelector('[data-cart-status]');
+    if (status) status.textContent = `${item.name} removed from your cart.`;
+    (cartItems.querySelector('[data-cart-remove]') || document.querySelector('.cart-close-button'))?.focus({ preventScroll: true });
+  });
 
   const addToCart = () => {
     const cart = readCart();
